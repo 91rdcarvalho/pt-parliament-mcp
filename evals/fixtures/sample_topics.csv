@@ -1,0 +1,227 @@
+ini_id,cmp_label,prob
+121110,412 - Controlled Economy,0.7944100499153137
+45263,506 - Education Expansion,0.9222725033760072
+110343,506 - Education Expansion,0.9401884078979492
+110454,506 - Education Expansion,0.9214335680007936
+43958,504 - Welfare State Expansion,0.8629270792007446
+44060,501 - Environmental Protection: Positive,0.95895254611969
+44685,504 - Welfare State Expansion,0.76264488697052
+44862,504 - Welfare State Expansion,0.9864577651023864
+44461,403 - Market Regulation,0.5157788395881653
+44627,502 - Culture: Positive,0.4511148929595947
+44701,504 - Welfare State Expansion,0.4955048561096191
+44271,504 - Welfare State Expansion,0.9804000854492188
+44891,506 - Education Expansion,0.8609535694122314
+44903,303 - Governmental and Administrative Efficiency,0.4279129207134247
+44884,504 - Welfare State Expansion,0.5598883628845215
+121168,506 - Education Expansion,0.977732241153717
+121163,403 - Market Regulation,0.5233479142189026
+110843,501 - Environmental Protection: Positive,0.4661637842655182
+45611,411 - Technology and Infrastructure,0.9933006763458252
+45605,502 - Culture: Positive,0.6467454433441162
+110762,607 - Multiculturalism: Positive,0.431221604347229
+110712,110 - European Community/Union: Negative,0.9422628283500672
+45405,504 - Welfare State Expansion,0.66139155626297
+110461,409 - Keynesian Demand Management,0.3627116978168487
+45446,504 - Welfare State Expansion,0.7939667701721191
+120922,501 - Environmental Protection: Positive,0.8893150091171265
+43980,412 - Controlled Economy,0.6216503381729126
+44354,504 - Welfare State Expansion,0.6980261206626892
+44235,501 - Environmental Protection: Positive,0.9761213064193726
+43979,703 - Agriculture and Farmers: Positive,0.4011781215667724
+121155,605 - Law and Order: Positive,0.3926672339439392
+45464,202 - Democracy,0.5089725255966187
+121104,412 - Controlled Economy,0.6367133855819702
+44314,414 - Economic Orthodoxy,0.4373320043087005
+45587,416 - Anti-Growth Economy: Positive,0.4014155864715576
+110743,501 - Environmental Protection: Positive,0.7814067006111145
+45143,201 - Freedom and Human Rights,0.5998041033744812
+44078,504 - Welfare State Expansion,0.9808439612388612
+44400,504 - Welfare State Expansion,0.4495858252048492
+44382,503 - Equality: Positive,0.5457714200019836
+44938,506 - Education Expansion,0.7023816108703613
+45081,501 - Environmental Protection: Positive,0.5354979634284973
+44244,504 - Welfare State Expansion,0.3178776502609253
+44443,504 - Welfare State Expansion,0.5490415096282959
+44670,504 - Welfare State Expansion,0.9948443174362184
+44705,410 - Economic Growth: Positive,0.2846693396568298
+44965,506 - Education Expansion,0.8607632517814636
+110303,504 - Welfare State Expansion,0.6030254364013672
+110497,604 - Traditional Morality: Negative,0.4940308928489685
+110452,504 - Welfare State Expansion,0.9574638605117798
+110564,504 - Welfare State Expansion,0.9924972057342528
+45058,303 - Governmental and Administrative Efficiency,0.6961352229118347
+44653,504 - Welfare State Expansion,0.9526302814483644
+44406,504 - Welfare State Expansion,0.6715865731239319
+44609,504 - Welfare State Expansion,0.972305417060852
+44919,411 - Technology and Infrastructure,0.8040888905525208
+45161,504 - Welfare State Expansion,0.9027041792869568
+44650,506 - Education Expansion,0.8109899163246155
+243293,607 - Multiculturalism: Positive,0.4397892653942108
+152356,501 - Environmental Protection: Positive,0.9088487029075624
+152237,506 - Education Expansion,0.9781031608581544
+152616,505 - Welfare State Limitation,0.4504041969776153
+152795,701 - Labour Groups: Positive,0.4252404570579529
+173098,503 - Equality: Positive,0.3736448585987091
+172819,501 - Environmental Protection: Positive,0.9712424278259276
+121371,201 - Freedom and Human Rights,0.5682681798934937
+121611,605 - Law and Order: Positive,0.9583845734596252
+131680,504 - Welfare State Expansion,0.9526707530021667
+172922,503 - Equality: Positive,0.5490450263023376
+172961,605 - Law and Order: Positive,0.749705970287323
+233241,506 - Education Expansion,0.8261576890945435
+121394,414 - Economic Orthodoxy,0.3987658619880676
+233256,503 - Equality: Positive,0.3159798681735992
+263398,504 - Welfare State Expansion,0.5259901285171509
+263392,504 - Welfare State Expansion,0.8512840270996094
+152703,303 - Governmental and Administrative Efficiency,0.2149662673473358
+121430,501 - Environmental Protection: Positive,0.8618537783622742
+121613,504 - Welfare State Expansion,0.92442524433136
+131672,504 - Welfare State Expansion,0.7996565103530884
+152524,504 - Welfare State Expansion,0.9917085766792296
+152741,411 - Technology and Infrastructure,0.8838616609573364
+162807,504 - Welfare State Expansion,0.4276500344276428
+233225,504 - Welfare State Expansion,0.8017792105674744
+152367,204 - Constitutionalism: Negative,0.7858096957206726
+121383,103 - Anti-Imperialism,0.877992570400238
+121399,414 - Economic Orthodoxy,0.6729782223701477
+121595,504 - Welfare State Expansion,0.9924668669700624
+121331,603 - Traditional Morality: Positive,0.4364681541919708
+121390,601 - National Way of Life: Positive,0.7653526067733765
+121488,503 - Equality: Positive,0.7507638335227966
+131667,601 - National Way of Life: Positive,0.7984376549720764
+131712,601 - National Way of Life: Positive,0.605164110660553
+152121,301 - Federalism,0.8275537490844727
+131746,703 - Agriculture and Farmers: Positive,0.9420205354690552
+151873,504 - Welfare State Expansion,0.962632417678833
+152206,409 - Keynesian Demand Management,0.3479442894458771
+173034,504 - Welfare State Expansion,0.9019628167152404
+152641,504 - Welfare State Expansion,0.4937627911567688
+152678,504 - Welfare State Expansion,0.5829651355743408
+243319,504 - Welfare State Expansion,0.6323586702346802
+141830,403 - Market Regulation,0.8855595588684082
+152093,605 - Law and Order: Positive,0.9283490180969238
+152003,202 - Democracy,0.6626096963882446
+151888,506 - Education Expansion,0.9318718910217284
+151874,412 - Controlled Economy,0.8031297326087952
+152022,409 - Keynesian Demand Management,0.8279100060462952
+152431,504 - Welfare State Expansion,0.9452128410339355
+151990,409 - Keynesian Demand Management,0.4862832129001617
+172827,409 - Keynesian Demand Management,0.4421407878398895
+121369,601 - National Way of Life: Positive,0.6664351224899292
+131778,409 - Keynesian Demand Management,0.3464246094226837
+151882,503 - Equality: Positive,0.4457269608974457
+152179,303 - Governmental and Administrative Efficiency,0.4132128953933716
+151985,501 - Environmental Protection: Positive,0.7218597531318665
+263810,706 - Non-economic Demographic Groups,0.3786961734294891
+263621,605 - Law and Order: Positive,0.6234875321388245
+263570,506 - Education Expansion,0.5528234839439392
+263658,504 - Welfare State Expansion,0.4368593990802765
+304268,502 - Culture: Positive,0.9123335480690002
+304187,504 - Welfare State Expansion,0.9796313643455504
+294101,501 - Environmental Protection: Positive,0.9916783571243286
+304212,506 - Education Expansion,0.8253067135810852
+314616,504 - Welfare State Expansion,0.5106531977653503
+263525,402 - Incentives,0.3903883099555969
+273910,604 - Traditional Morality: Negative,0.712153971195221
+263521,401 - Free Market Economy,0.6760484576225281
+263520,504 - Welfare State Expansion,0.6714269518852234
+263609,503 - Equality: Positive,0.9183412194252014
+304240,605 - Law and Order: Positive,0.5402906537055969
+314477,504 - Welfare State Expansion,0.620651364326477
+314804,304 - Political Corruption,0.9591923356056212
+284014,703 - Agriculture and Farmers: Positive,0.3217689096927643
+304310,108 - European Community/Union: Positive,0.4299091398715973
+263544,203 - Constitutionalism: Positive,0.2612100839614868
+263590,501 - Environmental Protection: Positive,0.989598035812378
+263849,203 - Constitutionalism: Positive,0.6389709711074829
+273896,703 - Agriculture and Farmers: Positive,0.9175555109977722
+284058,504 - Welfare State Expansion,0.8006986975669861
+284039,502 - Culture: Positive,0.9951268434524536
+314665,202 - Democracy,0.7068073153495789
+263535,409 - Keynesian Demand Management,0.6273933053016663
+263704,504 - Welfare State Expansion,0.9748168587684632
+304153,501 - Environmental Protection: Positive,0.5765352249145508
+294126,402 - Incentives,0.8020028471946716
+304257,705 - Underprivileged Minority Groups,0.4625125229358673
+314504,504 - Welfare State Expansion,0.5560968518257141
+284018,410 - Economic Growth: Positive,0.4222396314144134
+263687,304 - Political Corruption,0.4237963557243347
+263766,506 - Education Expansion,0.7808743119239807
+263857,605 - Law and Order: Positive,0.9649658203125
+284045,504 - Welfare State Expansion,0.9718070030212402
+304354,412 - Controlled Economy,0.9428979158401488
+314499,504 - Welfare State Expansion,0.5215478539466858
+263487,504 - Welfare State Expansion,0.9623640775680542
+304206,605 - Law and Order: Positive,0.7356972694396973
+304163,503 - Equality: Positive,0.5465493202209473
+314448,504 - Welfare State Expansion,0.6382182836532593
+304367,505 - Welfare State Limitation,0.4868149757385254
+314413,504 - Welfare State Expansion,0.9151440262794496
+314586,402 - Incentives,0.3686861395835876
+304331,504 - Welfare State Expansion,0.973507046699524
+314425,505 - Welfare State Limitation,0.7261469960212708
+314534,503 - Equality: Positive,0.2998794913291931
+314750,504 - Welfare State Expansion,0.9418424963951112
+304372,301 - Federalism,0.5605255365371704
+273916,504 - Welfare State Expansion,0.869288980960846
+304350,504 - Welfare State Expansion,0.9830705523490906
+304169,409 - Keynesian Demand Management,0.8255710601806641
+314418,504 - Welfare State Expansion,0.8008559346199036
+314502,605 - Law and Order: Positive,0.5698887705802917
+314644,605 - Law and Order: Positive,0.938974678516388
+314614,504 - Welfare State Expansion,0.7291650772094727
+315160,203 - Constitutionalism: Positive,0.8045399188995361
+315050,504 - Welfare State Expansion,0.9494743943214417
+315287,605 - Law and Order: Positive,0.3519688844680786
+356174,501 - Environmental Protection: Positive,0.7493700981140137
+357047,501 - Environmental Protection: Positive,0.7546924352645874
+315077,412 - Controlled Economy,0.7711611986160278
+315403,504 - Welfare State Expansion,0.4256418645381927
+315741,506 - Education Expansion,0.8712480664253235
+356058,706 - Non-economic Demographic Groups,0.4041587710380554
+356241,503 - Equality: Positive,0.5899585485458374
+356476,504 - Welfare State Expansion,0.9404345154762268
+315437,409 - Keynesian Demand Management,0.4007123112678528
+356617,202 - Democracy,0.378628134727478
+315671,414 - Economic Orthodoxy,0.3284092247486114
+315162,303 - Governmental and Administrative Efficiency,0.2547797560691833
+315368,504 - Welfare State Expansion,0.4113900363445282
+315880,202 - Democracy,0.7879990935325623
+356221,504 - Welfare State Expansion,0.5375809073448181
+356646,703 - Agriculture and Farmers: Positive,0.4900045990943908
+315378,605 - Law and Order: Positive,0.6903781294822693
+356567,701 - Labour Groups: Positive,0.9089368581771852
+356717,703 - Agriculture and Farmers: Positive,0.3138489127159118
+315232,503 - Equality: Positive,0.3559834063053131
+315583,504 - Welfare State Expansion,0.5219227075576782
+356700,605 - Law and Order: Positive,0.9450513124465942
+356929,603 - Traditional Morality: Positive,0.6840611696243286
+356813,506 - Education Expansion,0.6580767631530762
+356547,402 - Incentives,0.2977011501789093
+356182,501 - Environmental Protection: Positive,0.2362219244241714
+335928,504 - Welfare State Expansion,0.5903559327125549
+356835,502 - Culture: Positive,0.3395326435565948
+356473,504 - Welfare State Expansion,0.968151330947876
+345983,504 - Welfare State Expansion,0.990709900856018
+315920,506 - Education Expansion,0.730080783367157
+356996,409 - Keynesian Demand Management,0.3927386403083801
+356987,503 - Equality: Positive,0.835786759853363
+356917,606 - Civic Mindedness: Positive,0.4873016774654388
+315409,301 - Federalism,0.8389009237289429
+315797,504 - Welfare State Expansion,0.8542980551719666
+356924,108 - European Community/Union: Positive,0.4823379814624786
+315275,504 - Welfare State Expansion,0.9143617749214172
+377130,303 - Governmental and Administrative Efficiency,0.6781749129295349
+315567,503 - Equality: Positive,0.6138973832130432
+315572,504 - Welfare State Expansion,0.988197386264801
+356624,411 - Technology and Infrastructure,0.9721907377243042
+356499,409 - Keynesian Demand Management,0.2249732017517089
+315515,506 - Education Expansion,0.9694318175315856
+356206,501 - Environmental Protection: Positive,0.4748536646366119
+346003,504 - Welfare State Expansion,0.908211886882782
+356663,202 - Democracy,0.6012458801269531
+315129,504 - Welfare State Expansion,0.5710147023200989
+356743,501 - Environmental Protection: Positive,0.5326826572418213
+356107,504 - Welfare State Expansion,0.995500385761261
+315531,414 - Economic Orthodoxy,0.5044229626655579

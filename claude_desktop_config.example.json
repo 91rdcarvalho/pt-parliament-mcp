@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pt-parliament": {
+      "command": "/ABSOLUTE/PATH/TO/pt-parliament-mcp/.venv/bin/pt-parliament-mcp",
+      "env": {
+        "PT_PARLIAMENT_DB": "/ABSOLUTE/PATH/TO/pt-parliament-mcp/data/parliament.db"
+      }
+    }
+  }
+}

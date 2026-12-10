@@ -1,0 +1,334 @@
+# Agent eval scenarios: question -> expected tool call -> expected answer.
+#
+# Gold values refer to the sample database built from evals/fixtures/ (a trimmed
+# extract of the official open data, XIV-XVII). `run_evals.py` executes every
+# expected call through the MCP protocol and verifies the checks; the same file
+# can score an LLM agent (did it pick `tool` with compatible `args`, and does its
+# answer agree with `answer`?).
+#
+# Check paths: dotted keys; `list[*]` maps over a list, `list[0]` / `list[-1]`
+# index it, `list[is_main]` keeps items whose field is truthy (first match).
+# Operators: equals, approx (+/- tol), min, max, contains, not_contains,
+# contains_text, all_equal.
+
+scenarios:
+  # ---------------------------------------------------------------- search
+  - id: search-nationality
+    question: Find initiatives about the nationality law.
+    tool: search_initiatives
+    args: {query: nacionalidade}
+    answer: Several bills, including the Government's Proposta de Lei 1/XVII (ini 315160), approved.
+    checks:
+      - {path: "initiatives[*].ini_id", contains: 315160}
+      - {path: total_matches, min: 5}
+
+  - id: search-budget-2026
+    question: Who proposed the 2026 State Budget and was it approved?
+    tool: search_initiatives
+    args: {query: Orçamento do Estado 2026}
+    answer: The Government (Proposta de Lei 37/XVII, ini 315671); approved.
+    checks:
+      - {path: "initiatives[0].ini_id", equals: 315671}
+      - {path: "initiatives[0].authors", contains: Governo}
+      - {path: "initiatives[0].main_result", equals: Aprovado}
+
+  - id: search-euthanasia-xv
+    question: Did the medically assisted death bill pass in the XV legislature?
+    tool: search_initiatives
+    args: {query: morte medicamente assistida, legislature: XV}
+    answer: Yes. Projeto de Lei 5/XV (BE, ini 121331) was approved.
+    checks:
+      - {path: "initiatives[0].ini_id", equals: 121331}
+      - {path: "initiatives[0].main_result", equals: Aprovado}
+
+  - id: search-livre-xvii
+    question: Which initiatives did Livre present in the XVII legislature?
+    tool: search_initiatives
+    args: {party: Livre, legislature: XVII}
+    answer: Five initiatives in the sample, all authored by L.
+    checks:
+      - {path: total_matches, equals: 5}
+      - {path: "initiatives[*].authors[0]", all_equal: L}
+
+  - id: search-gov-bills-xvii
+    question: List the Propostas de Lei in legislature XVII.
+    tool: search_initiatives
+    args: {ini_type: Proposta de Lei, legislature: XVII}
+    answer: Seven in the sample, including the nationality law (315160) and the 2026 budget (315671).
+    checks:
+      - {path: total_matches, equals: 7}
+      - {path: "initiatives[*].ini_id", contains: 315160}
+
+  - id: search-gov-xvi
+    question: What bills did the Government submit in the XVI legislature?
+    tool: search_initiatives
+    args: {party: Governo, legislature: XVI}
+    answer: Four Propostas de Lei in the sample, all approved.
+    checks:
+      - {path: total_matches, equals: 4}
+      - {path: "initiatives[*].main_result", all_equal: Aprovado}
+
+  - id: search-housing-chega
+    question: Which housing initiatives did Chega present?
+    tool: search_initiatives
+    args: {query: habitação, party: Chega}
+    answer: Two, both in XV and both rejected (e.g. Projeto de Lei 673/XV, ini 152678).
+    checks:
+      - {path: total_matches, equals: 2}
+      - {path: "initiatives[*].ini_id", contains: 152678}
+      - {path: "initiatives[*].main_result", all_equal: Rejeitado}
+
+  - id: search-irs-approved
+    question: Find approved initiatives about IRS.
+    tool: search_initiatives
+    args: {query: IRS, result: Aprovado}
+    answer: One, CDS-PP's Projeto de Lei 672/XVII (ini 356929).
+    checks:
+      - {path: total_matches, equals: 1}
+      - {path: "initiatives[0].authors", contains: CDS-PP}
+
+  - id: search-tuition-pt
+    question: Quais as iniciativas sobre propinas?
+    tool: search_initiatives
+    args: {query: propinas}
+    answer: Eight initiatives on tuition fees across XIV-XVII, e.g. PCP's 284/XVII (ini 315741).
+    checks:
+      - {path: total_matches, equals: 8}
+      - {path: "initiatives[*].ini_id", contains: 315741}
+
+  - id: search-minimum-wage
+    question: Were any proposals to raise the minimum wage approved?
+    tool: search_initiatives
+    args: {query: salário mínimo}
+    answer: No. All six matching initiatives were rejected.
+    checks:
+      - {path: total_matches, equals: 6}
+      - {path: "initiatives[*].main_result", all_equal: Rejeitado}
+
+  - id: search-health-xvii
+    question: Show initiatives about the national health service (SNS) in the current legislature.
+    tool: search_initiatives
+    args: {query: SNS OR Serviço Nacional de Saúde, legislature: XVII}
+    answer: Nine initiatives in XVII.
+    checks:
+      - {path: total_matches, equals: 9}
+
+  # ---------------------------------------------------------------- details
+  - id: detail-nationality
+    question: Give me the details of initiative 315160.
+    tool: get_initiative
+    args: {ini_id: 315160}
+    answer: Government bill amending the Nationality Law (Lei 37/81); approved; CMP topic 203.
+    checks:
+      - {path: title, contains_text: Nacionalidade}
+      - {path: authors, contains: Governo}
+      - {path: topic.cmp_code, equals: 203}
+      - {path: main_result, equals: Aprovado}
+
+  - id: detail-regional-author
+    question: Who authored initiative 315409?
+    tool: get_initiative
+    args: {ini_id: 315409}
+    answer: The Legislative Assembly of the Azores.
+    checks:
+      - {path: authors, contains: Assembleia Legislativa da Região Autónoma dos Açores}
+
+  - id: detail-unknown-id
+    question: What is initiative 1?
+    tool: get_initiative
+    args: {ini_id: 1}
+    answer: No such initiative; the agent should say so and suggest searching.
+    expect_error: No initiative
+
+  # ---------------------------------------------------------------- votes
+  - id: votes-budget-2026
+    question: How did each party vote in the final vote of the 2026 State Budget (ini 315671)?
+    tool: get_votes
+    args: {ini_id: 315671}
+    answer: PSD and CDS-PP in favour, PS abstained, all others (CH, IL, L, PCP, BE, PAN, JPP) against.
+    checks:
+      - {path: "votes[is_main].positions.PSD", equals: favour}
+      - {path: "votes[is_main].positions.PS", equals: abstention}
+      - {path: "votes[is_main].positions.CH", equals: against}
+
+  - id: votes-nationality-final
+    question: How did the parties vote on the nationality law (315160) in the final global vote?
+    tool: get_votes
+    args: {ini_id: 315160}
+    answer: PSD, CH, IL, CDS-PP and JPP in favour; PS, L, PCP, BE and PAN against.
+    checks:
+      - {path: "votes[is_main].phase", equals: Votação final global}
+      - {path: "votes[is_main].positions.PS", equals: against}
+      - {path: "votes[is_main].positions.JPP", equals: favour}
+
+  - id: votes-nationality-confirmation
+    question: Did IL support confirming the nationality decree after the veto (ini 315160)?
+    tool: get_votes
+    args: {ini_id: 315160}
+    answer: No. In the 'Confirmação do decreto' vote IL voted against; only CH and CDS-PP were in favour.
+    checks:
+      - {path: "votes[-1].phase", equals: Confirmação do decreto}
+      - {path: "votes[-1].positions.IL", equals: against}
+      - {path: "votes[-1].result", equals: Rejeitado}
+
+  - id: votes-euthanasia-psd
+    question: How did PSD vote on the final vote of the assisted death law (121331)?
+    tool: get_votes
+    args: {ini_id: 121331, party: PSD}
+    answer: Against (group position).
+    checks:
+      - {path: "votes[is_main].positions.PSD", equals: against}
+
+  - id: votes-budget-2020
+    question: How did the left parties vote on the 2020 State Budget (ini 44314)?
+    tool: get_votes
+    args: {ini_id: 44314}
+    answer: BE, PCP, PEV and PAN abstained; PS voted in favour.
+    checks:
+      - {path: "votes[is_main].positions.BE", equals: abstention}
+      - {path: "votes[is_main].positions.PCP", equals: abstention}
+      - {path: "votes[is_main].positions.PS", equals: favour}
+
+  # ---------------------------------------------------------------- party records
+  - id: record-pcp-xv
+    question: How did PCP vote in the XV legislature?
+    tool: party_voting_record
+    args: {party: PCP, legislature: XV}
+    answer: 50 main votes - 21 in favour, 17 against, 12 abstentions.
+    checks:
+      - {path: total_votes, equals: 50}
+      - {path: counts.favour, equals: 21}
+      - {path: counts.against, equals: 17}
+
+  - id: record-chega-housing
+    question: How has Chega voted on housing initiatives?
+    tool: party_voting_record
+    args: {party: Chega, query: habitação}
+    answer: 28 votes - 11 in favour, 8 against, 9 abstentions.
+    checks:
+      - {path: total_votes, equals: 28}
+      - {path: counts.favour, equals: 11}
+
+  - id: record-il-against-xvii
+    question: Which initiatives did IL vote against in XVII?
+    tool: party_voting_record
+    args: {party: IL, legislature: XVII, position: against}
+    answer: 14 of its 49 main votes in XVII were against.
+    checks:
+      - {path: counts.against, equals: 14}
+      - {path: "votes[*].position", all_equal: against}
+
+  - id: record-unknown-party
+    question: How did the Pirate Party vote?
+    tool: party_voting_record
+    args: {party: Partido Pirata}
+    answer: That party is not in the data; the agent should list valid parties.
+    expect_error: Unknown party
+
+  # ---------------------------------------------------------------- agreement
+  - id: agree-ps-psd
+    question: How often do PS and PSD vote the same way?
+    tool: voting_agreement
+    args: {party_a: PS, party_b: PSD}
+    answer: About 40% of 196 main votes; opposed (favour vs against) in about 22%.
+    checks:
+      - {path: n_votes, equals: 196}
+      - {path: agreement_rate, approx: 0.398, tol: 0.002}
+
+  - id: agree-ps-psd-names
+    question: Compare Partido Socialista and Partido Social Democrata voting.
+    tool: voting_agreement
+    args: {party_a: Partido Socialista, party_b: Partido Social Democrata}
+    answer: Same as PS vs PSD (names are resolved to codes).
+    checks:
+      - {path: party_a, equals: PS}
+      - {path: party_b, equals: PSD}
+
+  - id: agree-ps-psd-trend
+    question: Has PS-PSD agreement changed between the XIV and the XVII legislature?
+    tool: voting_agreement
+    args: {party_a: PS, party_b: PSD}
+    answer: It fell from about 52% in XIV to about 35% in XVII.
+    checks:
+      - {path: "by_legislature[0].legislature", equals: XIV}
+      - {path: "by_legislature[0].agreement_rate", approx: 0.519, tol: 0.002}
+      - {path: "by_legislature[-1].agreement_rate", approx: 0.347, tol: 0.002}
+
+  - id: agree-be-pcp
+    question: Do Bloco de Esquerda and PCP usually vote together?
+    tool: voting_agreement
+    args: {party_a: BE, party_b: PCP}
+    answer: Yes, about 76% agreement and they almost never oppose each other (~4%).
+    checks:
+      - {path: agreement_rate, approx: 0.763, tol: 0.002}
+      - {path: opposition_rate, max: 0.05}
+
+  - id: agree-ch-il
+    question: How aligned are Chega and Iniciativa Liberal?
+    tool: voting_agreement
+    args: {party_a: Chega, party_b: Iniciativa Liberal}
+    answer: Moderately, about 53% agreement over 180 votes.
+    checks:
+      - {path: agreement_rate, approx: 0.533, tol: 0.002}
+      - {path: n_votes, equals: 180}
+
+  - id: agree-l-be-xvii
+    question: In the current legislature, how often do Livre and Bloco agree?
+    tool: voting_agreement
+    args: {party_a: Livre, party_b: BE, legislature: XVII}
+    answer: About 89% of 47 votes, with no opposed votes.
+    checks:
+      - {path: agreement_rate, approx: 0.894, tol: 0.002}
+      - {path: n_opposed, equals: 0}
+
+  - id: agree-ps-ch-housing
+    question: Do PS and Chega agree on housing?
+    tool: voting_agreement
+    args: {party_a: PS, party_b: CH, topic: habitação}
+    answer: Rarely, about 7% agreement and opposed in about 54% of 28 votes.
+    checks:
+      - {path: agreement_rate, approx: 0.071, tol: 0.002}
+      - {path: opposition_rate, approx: 0.536, tol: 0.002}
+
+  - id: agree-psd-cds
+    question: How close are PSD and CDS-PP?
+    tool: voting_agreement
+    args: {party_a: PSD, party_b: CDS-PP}
+    answer: Very close, about 88%; no XV data because CDS-PP had no seats then.
+    checks:
+      - {path: agreement_rate, approx: 0.884, tol: 0.002}
+      - {path: "by_legislature[*].legislature", not_contains: XV}
+
+  - id: agree-psd-ch-welfare
+    question: Do PSD and Chega agree on welfare state expansion (CMP 504)?
+    tool: voting_agreement
+    args: {party_a: PSD, party_b: CH, cmp_code: 504}
+    answer: About 46% of 56 votes on initiatives classified as CMP 504.
+    checks:
+      - {path: n_votes, equals: 56}
+      - {path: agreement_rate, approx: 0.464, tol: 0.002}
+
+  - id: agree-ps-l-final
+    question: In final global votes, how often do PS and Livre agree?
+    tool: voting_agreement
+    args: {party_a: PS, party_b: L, phase: final}
+    answer: About 70% of 33 final global votes.
+    checks:
+      - {path: phase, equals: final}
+      - {path: agreement_rate, approx: 0.697, tol: 0.002}
+
+  - id: agree-ch-pcp
+    question: How often do Chega and PCP vote on opposite sides?
+    tool: voting_agreement
+    args: {party_a: CH, party_b: PCP}
+    answer: One in favour and the other against in about 34% of votes; they agree in about 31%.
+    checks:
+      - {path: opposition_rate, approx: 0.344, tol: 0.002}
+
+  # ---------------------------------------------------------------- resources
+  - id: resource-legislatures
+    question: Which legislatures are covered?
+    resource: parliament://legislatures
+    answer: XIV, XV, XVI and XVII.
+    checks:
+      - {path: "[*].legislature", equals: [XIV, XV, XVI, XVII]}

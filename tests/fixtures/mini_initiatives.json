@@ -1,0 +1,395 @@
+[
+ {
+  "IniId": "1001",
+  "IniLeg": "XV",
+  "IniNr": "10",
+  "IniDescTipo": "Projeto de Lei",
+  "IniTipo": "J",
+  "IniTitulo": "Altera o regime do arrendamento urbano para reforçar a habitação acessível",
+  "IniLinkTexto": "https://app.parlamento.pt/webutils/docs/doc.pdf?fich=1001.docx&Inline=true",
+  "IniAutorGruposParlamentares": [
+   {
+    "GP": "BE"
+   }
+  ],
+  "IniAutorDeputados": [
+   {
+    "GP": "BE",
+    "idCadastro": "100",
+    "nome": "Ana Andrade"
+   },
+   {
+    "GP": "BE",
+    "idCadastro": "101",
+    "nome": "Bruno Barros"
+   }
+  ],
+  "IniAutorOutros": {
+   "iniAutorComissao": null,
+   "nome": "Grupos Parlamentares",
+   "sigla": "G"
+  },
+  "DataInicioleg": "2022-03-29",
+  "DataFimleg": "2024-03-25",
+  "IniEventos": [
+   {
+    "CodigoFase": "10",
+    "DataFase": "2023-01-10",
+    "Fase": "Entrada",
+    "EvtId": "1",
+    "OevId": "3894241"
+   },
+   {
+    "CodigoFase": "250",
+    "DataFase": "2023-02-01",
+    "Fase": "Votação na generalidade",
+    "EvtId": "13",
+    "OevId": "3667000",
+    "Votacao": [
+     {
+      "id": "5001",
+      "data": "2023-02-01",
+      "resultado": "Aprovado",
+      "detalhe": "A Favor: <I>PS</I>, <I> BE</I>, <I> L</I><BR>Contra:<I>PSD</I>, <I> CH</I><BR>Abstenção:<I>IL</I>",
+      "unanime": null,
+      "descricao": null,
+      "ausencias": null,
+      "publicacao": null,
+      "reuniao": "1",
+      "tipoReuniao": "RP"
+     }
+    ]
+   },
+   {
+    "CodigoFase": "280",
+    "DataFase": "2023-06-01",
+    "Fase": "Requerimento dispensa redação final",
+    "EvtId": "30",
+    "OevId": "3246891",
+    "Votacao": [
+     {
+      "id": "5002",
+      "data": "2023-06-01",
+      "resultado": "Aprovado",
+      "detalhe": "A Favor: <I>PS</I>, <I> PSD</I>, <I> BE</I>, <I> L</I>, <I> CH</I>, <I> IL</I>",
+      "unanime": null,
+      "descricao": null,
+      "ausencias": null,
+      "publicacao": null,
+      "reuniao": "1",
+      "tipoReuniao": "RP"
+     }
+    ]
+   },
+   {
+    "CodigoFase": "290",
+    "DataFase": "2023-06-01",
+    "Fase": "Votação final global",
+    "EvtId": "31",
+    "OevId": "4204883",
+    "Votacao": [
+     {
+      "id": "5003",
+      "data": "2023-06-01",
+      "resultado": "Aprovado",
+      "detalhe": "A Favor: <I>PS</I>, <I> BE</I>, <I> L</I>, <I> 2-PSD</I><BR>Contra:<I>PSD</I>, <I> CH</I>, <I> IL</I>",
+      "unanime": null,
+      "descricao": null,
+      "ausencias": null,
+      "publicacao": null,
+      "reuniao": "1",
+      "tipoReuniao": "RP"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "IniId": "1002",
+  "IniLeg": "XV",
+  "IniNr": "5",
+  "IniDescTipo": "Projeto de Resolução",
+  "IniTipo": "R",
+  "IniTitulo": "Recomenda ao Governo medidas de apoio à habitação jovem",
+  "IniLinkTexto": "https://app.parlamento.pt/webutils/docs/doc.pdf?fich=1002.docx&Inline=true",
+  "IniAutorGruposParlamentares": [
+   {
+    "GP": "PSD"
+   }
+  ],
+  "IniAutorDeputados": [
+   {
+    "GP": "PSD",
+    "idCadastro": "100",
+    "nome": "Carla Costa"
+   }
+  ],
+  "IniAutorOutros": {
+   "iniAutorComissao": null,
+   "nome": "Grupos Parlamentares",
+   "sigla": "G"
+  },
+  "DataInicioleg": "2022-03-29",
+  "DataFimleg": "2024-03-25",
+  "IniEventos": [
+   {
+    "CodigoFase": "10",
+    "DataFase": "2023-03-15",
+    "Fase": "Entrada",
+    "EvtId": "1",
+    "OevId": "3076327"
+   },
+   {
+    "CodigoFase": "250",
+    "DataFase": "2023-04-20",
+    "Fase": "Votação na generalidade",
+    "EvtId": "13",
+    "OevId": "794659",
+    "Votacao": [
+     {
+      "id": "5004",
+      "data": "2023-04-20",
+      "resultado": "Rejeitado",
+      "detalhe": "A Favor: <I>PSD</I>, <I> CH</I>, <I> IL</I><BR>Contra:<I>PS</I>, <I> Rui Reis (PS)</I><BR>Abstenção:<I>BE</I>, <I> L</I>",
+      "unanime": null,
+      "descricao": null,
+      "ausencias": null,
+      "publicacao": null,
+      "reuniao": "1",
+      "tipoReuniao": "RP"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "IniId": "1003",
+  "IniLeg": "XV",
+  "IniNr": "3",
+  "IniDescTipo": "Proposta de Lei",
+  "IniTipo": "P",
+  "IniTitulo": "Aprova o Orçamento do Estado para 2023",
+  "IniLinkTexto": "https://app.parlamento.pt/webutils/docs/doc.pdf?fich=1003.docx&Inline=true",
+  "IniAutorGruposParlamentares": null,
+  "IniAutorDeputados": null,
+  "IniAutorOutros": {
+   "iniAutorComissao": null,
+   "nome": "Governo",
+   "sigla": "V"
+  },
+  "DataInicioleg": "2022-03-29",
+  "DataFimleg": "2024-03-25",
+  "IniEventos": [
+   {
+    "CodigoFase": "10",
+    "DataFase": "2022-10-10",
+    "Fase": "Entrada",
+    "EvtId": "1",
+    "OevId": "9027402"
+   },
+   {
+    "CodigoFase": "250",
+    "DataFase": "2022-10-27",
+    "Fase": "Votação na generalidade",
+    "EvtId": "13",
+    "OevId": "4175001",
+    "Votacao": [
+     {
+      "id": "5005",
+      "data": "2022-10-27",
+      "resultado": "Aprovado",
+      "detalhe": "A Favor: <I>PS</I><BR>Contra:<I>PSD</I>, <I> CH</I>, <I> IL</I>, <I> BE</I><BR>Abstenção:<I>L</I>, <I> Joacine Katar Moreira (Ninsc)</I>",
+      "unanime": null,
+      "descricao": null,
+      "ausencias": null,
+      "publicacao": null,
+      "reuniao": "1",
+      "tipoReuniao": "RP"
+     }
+    ]
+   },
+   {
+    "CodigoFase": "290",
+    "DataFase": "2022-11-25",
+    "Fase": "Votação final global",
+    "EvtId": "31",
+    "OevId": "8713857",
+    "Votacao": [
+     {
+      "id": "5006",
+      "data": "2022-11-25",
+      "resultado": "Aprovado",
+      "detalhe": "A Favor: <I>PS</I><BR>Contra:<I>PSD</I>, <I> CH</I>, <I> IL</I>, <I> BE</I><BR>Abstenção:<I>L</I><BR>Ausência:<I>Joacine Katar Moreira (Ninsc)</I>",
+      "unanime": null,
+      "descricao": null,
+      "ausencias": null,
+      "publicacao": null,
+      "reuniao": "1",
+      "tipoReuniao": "RP"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "IniId": "1004",
+  "IniLeg": "XV",
+  "IniNr": "20",
+  "IniDescTipo": "Projeto de Lei",
+  "IniTipo": "J",
+  "IniTitulo": "Regula as condições em que a morte medicamente assistida não é punível",
+  "IniLinkTexto": "https://app.parlamento.pt/webutils/docs/doc.pdf?fich=1004.docx&Inline=true",
+  "IniAutorGruposParlamentares": [
+   {
+    "GP": "PS"
+   },
+   {
+    "GP": "BE"
+   }
+  ],
+  "IniAutorDeputados": [
+   {
+    "GP": "PS",
+    "idCadastro": "100",
+    "nome": "Diana Dias"
+   },
+   {
+    "GP": "BE",
+    "idCadastro": "101",
+    "nome": "Ana Andrade"
+   }
+  ],
+  "IniAutorOutros": {
+   "iniAutorComissao": null,
+   "nome": "Grupos Parlamentares",
+   "sigla": "G"
+  },
+  "DataInicioleg": "2022-03-29",
+  "DataFimleg": "2024-03-25",
+  "IniEventos": [
+   {
+    "CodigoFase": "10",
+    "DataFase": "2022-06-01",
+    "Fase": "Entrada",
+    "EvtId": "1",
+    "OevId": "6508207"
+   },
+   {
+    "CodigoFase": "250",
+    "DataFase": "2022-06-09",
+    "Fase": "Votação na generalidade",
+    "EvtId": "13",
+    "OevId": "2140230",
+    "Votacao": [
+     {
+      "id": "5007",
+      "data": "2022-06-09",
+      "resultado": "Aprovado",
+      "detalhe": null,
+      "unanime": "unanime",
+      "descricao": null,
+      "ausencias": null,
+      "publicacao": null,
+      "reuniao": "1",
+      "tipoReuniao": "RP"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "IniId": "1005",
+  "IniLeg": "XV",
+  "IniNr": "30",
+  "IniDescTipo": "Projeto de Lei",
+  "IniTipo": "J",
+  "IniTitulo": "Reforça a proteção dos animais de companhia",
+  "IniLinkTexto": "https://app.parlamento.pt/webutils/docs/doc.pdf?fich=1005.docx&Inline=true",
+  "IniAutorGruposParlamentares": [
+   {
+    "GP": "PAN"
+   }
+  ],
+  "IniAutorDeputados": [
+   {
+    "GP": "PAN",
+    "idCadastro": "100",
+    "nome": "Inês Sousa"
+   }
+  ],
+  "IniAutorOutros": {
+   "iniAutorComissao": null,
+   "nome": "Grupos Parlamentares",
+   "sigla": "G"
+  },
+  "DataInicioleg": "2022-03-29",
+  "DataFimleg": "2024-03-25",
+  "IniEventos": [
+   {
+    "CodigoFase": "10",
+    "DataFase": "2023-09-01",
+    "Fase": "Entrada",
+    "EvtId": "1",
+    "OevId": "4329720"
+   }
+  ]
+ },
+ {
+  "IniId": "2001",
+  "IniLeg": "XVI",
+  "IniNr": "1",
+  "IniDescTipo": "Projeto de Lei",
+  "IniTipo": "J",
+  "IniTitulo": "Medidas de emergência para a habitação",
+  "IniLinkTexto": "https://app.parlamento.pt/webutils/docs/doc.pdf?fich=2001.docx&Inline=true",
+  "IniAutorGruposParlamentares": [
+   {
+    "GP": "CH"
+   }
+  ],
+  "IniAutorDeputados": [
+   {
+    "GP": "CH",
+    "idCadastro": "100",
+    "nome": "Eva Esteves"
+   }
+  ],
+  "IniAutorOutros": {
+   "iniAutorComissao": null,
+   "nome": "Grupos Parlamentares",
+   "sigla": "G"
+  },
+  "DataInicioleg": "2024-03-26",
+  "DataFimleg": "2025-06-02",
+  "IniEventos": [
+   {
+    "CodigoFase": "10",
+    "DataFase": "2024-04-02",
+    "Fase": "Entrada",
+    "EvtId": "1",
+    "OevId": "9351518"
+   },
+   {
+    "CodigoFase": "250",
+    "DataFase": "2024-05-10",
+    "Fase": "Votação na generalidade",
+    "EvtId": "13",
+    "OevId": "2899088",
+    "Votacao": [
+     {
+      "id": "5008",
+      "data": "2024-05-10",
+      "resultado": "Rejeitado",
+      "detalhe": "A Favor: <I>CH</I><BR>Contra:<I>PS</I>, <I> BE</I>, <I> L</I>, <I> PCP</I><BR>Abstenção:<I>PSD</I>, <I> IL</I>",
+      "unanime": null,
+      "descricao": null,
+      "ausencias": null,
+      "publicacao": null,
+      "reuniao": "1",
+      "tipoReuniao": "RP"
+     }
+    ]
+   }
+  ]
+ }
+]

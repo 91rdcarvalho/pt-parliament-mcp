@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+# downloaded data and databases are never committed
+data/
+*.db
+*.db-journal
+report.json
+
+# macOS
+.DS_Store
