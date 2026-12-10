@@ -70,6 +70,9 @@ def test_procedural_and_main_vote():
     ]
     assert P.is_procedural("Requerimento Baixa Comissão sem Votação (Generalidade)")
     assert not P.is_procedural("Votação final global")
+    assert P.is_procedural("Votação do parecer recurso de admissibilidade")
+    assert P.is_procedural("Votação do recurso da decisão do PAR")
+    assert not P.is_procedural("Votação Deliberação")
     assert P.choose_main_vote(votes) is votes[2]
     assert P.choose_main_vote(votes[:2]) is votes[0]
     assert P.choose_main_vote([votes[1]]) is None

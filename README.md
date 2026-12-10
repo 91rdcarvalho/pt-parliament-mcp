@@ -8,7 +8,7 @@ An [MCP](https://modelcontextprotocol.io) server that lets AI assistants such as
 **legislative initiatives and plenary votes of the Portuguese Parliament** (Assembleia da República).
 It is built from the official open data and runs locally on SQLite with FTS5 full-text search.
 
-Ask questions like *"How often do PS and PSD vote together, and has that changed since 2019?"*,
+Ask questions like *"How often do PS and PSD vote together, and has that changed since 2020?"*,
 and the assistant answers from the voting records, citing initiative ids.
 
 It comes out of my PhD work on AI for political text analysis (Portuguese Parliament, Manifesto Project,
@@ -137,6 +137,10 @@ ruff check . && ruff format --check .
 
 - Statistics are about **parliamentary group positions**. Individual deputies appear only when they broke ranks.
 - Keyword topics match **titles** only, so they can miss relevant initiatives. CMP topics depend on classifier quality.
+- The official XIV file starts at the 2nd legislative session (September 2020), so XIV is incomplete.
+  The full database has 7,768 initiatives and 8,651 votes (XIV–XVII, as of December 2026).
+- Initiatives are grouped by the legislature they were submitted in. Citizens' initiatives do not lapse,
+  so a few XV initiatives were voted on in XVI.
 - Agreement treats abstention as a distinct position. `matrix` gives the full breakdown if you want a different definition.
 
 ## Roadmap

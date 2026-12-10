@@ -192,8 +192,14 @@ def parse_vote_detail(detail_html: str | None) -> ParsedVoteDetail:
     return out
 
 
+# "Votação do parecer recurso de admissibilidade" is still a procedural vote:
+# drop a leading "votação do/da/de" before checking the prefix.
+_VOTE_LEAD_RE = re.compile(r"^vota[çc][ãa]o\s+(?:d[oae]s?\s+)?")
+
+
 def is_procedural(phase: str | None) -> bool:
-    return (phase or "").strip().lower().startswith(PROCEDURAL_PREFIXES)
+    text = (phase or "").strip().lower()
+    return text.startswith(PROCEDURAL_PREFIXES) or _VOTE_LEAD_RE.sub("", text).startswith(PROCEDURAL_PREFIXES)
 
 
 def extract_votes(it: dict) -> list[dict]:
