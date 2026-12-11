@@ -26,6 +26,7 @@ Data on legislative initiatives and plenary votes of the Portuguese Parliament
 search with Portuguese keywords (e.g. 'habitação', 'nacionalidade', 'eutanásia').
 Party codes: PS, PSD, CH (Chega), IL, BE, PCP, L (Livre), PAN, CDS-PP, PEV, JPP.
 Legislatures are Roman numerals (XIV = 2019-2022, XV = 2022-2024, XVI = 2024-2025, XVII = 2025-).
+The official XIV data starts at its 2nd session (September 2020); say so when XIV matters.
 Typical flow: search_initiatives -> get_initiative / get_votes; voting_agreement for
 party comparisons. Always cite ini_id and say which vote phase the statistics use.
 """

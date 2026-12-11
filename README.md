@@ -11,6 +11,8 @@ It is built from the official open data and runs locally on SQLite with FTS5 ful
 Ask questions like *"How often do PS and PSD vote together, and has that changed since 2020?"*,
 and the assistant answers from the voting records, citing initiative ids.
 
+![Claude Desktop answering "How often do PS and PSD vote the same way?" with the voting_agreement tool](docs/demo.gif)
+
 It comes out of my PhD work on AI for political text analysis (Portuguese Parliament, Manifesto Project,
 ManifestoBERTa). Initiatives can optionally be tagged with Manifesto Project (CMP) categories
 predicted by ManifestoBERTa.
