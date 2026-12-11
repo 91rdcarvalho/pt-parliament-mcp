@@ -31,6 +31,15 @@ def main(argv: list[str] | None = None) -> None:
         "--topics", type=Path, default=None, help="Optional CSV with ini_id + CMP label (ManifestoBERTa output)"
     )
 
+    t = sub.add_parser("ingest-texts", help="Load initiative texts from CSV files (columns ini_id, text)")
+    t.add_argument("csv_files", nargs="+", type=Path)
+    t.add_argument("--db", type=Path, default=None)
+
+    x = sub.add_parser("index", help="Split texts into passages, build BM25 and embedding indexes")
+    x.add_argument("--db", type=Path, default=None)
+    x.add_argument("--model", default=None, help="fastembed model name (default: potion-multilingual-128M)")
+    x.add_argument("--no-embeddings", action="store_true", help="Keyword (BM25) index only")
+
     sub.add_parser("serve", help="Run the MCP server over stdio")
 
     args = parser.parse_args(argv)
@@ -40,6 +49,20 @@ def main(argv: list[str] | None = None) -> None:
         db = args.db or db_path_from_env()
         totals = build_database(args.json_files, db, topics_csv=args.topics)
         print(f"Database {db}: {totals['initiatives']} initiatives, {totals['votes']} votes, {totals['topics']} topics")
+    elif args.cmd == "ingest-texts":
+        from .db import connect
+        from .rag import ingest_texts
+
+        db = args.db or db_path_from_env()
+        conn = connect(db)
+        print(f"Texts in {db}: {ingest_texts(conn, args.csv_files)}")
+    elif args.cmd == "index":
+        from .db import connect
+        from .rag import DEFAULT_MODEL, FastEmbedder, build_index
+
+        db = args.db or db_path_from_env()
+        embedder = None if args.no_embeddings else FastEmbedder(args.model or DEFAULT_MODEL)
+        print(f"Index in {db}: {build_index(connect(db), embedder)}")
     else:
         from .server import main as serve
 

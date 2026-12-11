@@ -1,0 +1,42 @@
+# Retrieval eval: can the search find the initiative a question is about?
+#
+# 30 initiatives were sampled at random (seed 7) from XV, XVI and XVII: bills and resolutions
+# with 2,500-40,000 characters of text. For each, a question was written from its explanatory
+# memorandum, as a citizen or journalist might ask it, avoiding the words of its title where
+# possible. Gold = the source initiative. Other initiatives may also be relevant (similar bills
+# by other parties), so the scores are a lower bound on retrieval quality.
+#
+# Run against a database built with ingest-texts + index:
+#   python evals/run_retrieval_eval.py --db ~/.pt-parliament-mcp/parliament.db
+
+queries:
+  - {id: q01, gold: 121492, q: "crianças que assistem a agressões entre os pais em casa devem ser consideradas vítimas"}
+  - {id: q02, gold: 121556, q: "duração mínima dos contratos de renda e especulação imobiliária"}
+  - {id: q03, gold: 263445, q: "votos desperdiçados que não elegem deputados nas legislativas"}
+  - {id: q04, gold: 152177, q: "benefícios fiscais para empresas que investem na transição climática"}
+  - {id: q05, gold: 121443, q: "terrenos poluídos e remediação da contaminação do solo"}
+  - {id: q06, gold: 152411, q: "trabalhadores com doenças que vão e voltam, como crises recorrentes, e o subsídio de doença"}
+  - {id: q07, gold: 152013, q: "valorizar a Serra da Estrela e o seu plano de ordenamento"}
+  - {id: q08, gold: 253365, q: "homenagear os desportistas com deficiência com uma data nacional"}
+  - {id: q09, gold: 172941, q: "partidos isentos de impostos e o financiamento público das campanhas"}
+  - {id: q10, gold: 131647, q: "falta de médicos obstetras e mortes em urgências de hospitais do interior"}
+  - {id: q11, gold: 284032, q: "ensino universitário gratuito e o artigo 74.º da Constituição"}
+  - {id: q12, gold: 314722, q: "produtores de leite com dificuldade em escoar a produção"}
+  - {id: q13, gold: 304355, q: "acesso à saúde oral no SNS e contratação de dentistas"}
+  - {id: q14, gold: 314665, q: "como aumentar a participação dos emigrantes nas eleições"}
+  - {id: q15, gold: 284038, q: "complemento pago pelas empresas para despesas com a educação dos filhos dos trabalhadores"}
+  - {id: q16, gold: 263776, q: "atrasos na aprovação de medicamentos inovadores para doentes oncológicos"}
+  - {id: q17, gold: 304273, q: "bielorrussos em Portugal sem documentos porque os consulados deixaram de emitir passaportes"}
+  - {id: q18, gold: 263839, q: "floresta municipal em Ovar gerida pelo ICNF desde 1920"}
+  - {id: q19, gold: 304185, q: "eleições presidenciais na Venezuela sem divulgação das atas"}
+  - {id: q20, gold: 314464, q: "alternativas aos lares para que os idosos possam viver em casa"}
+  - {id: q21, gold: 356073, q: "avisos por telemóvel à população durante tempestades como a de Leiria"}
+  - {id: q22, gold: 356197, q: "violência dos agentes de imigração norte-americanos em Minneapolis"}
+  - {id: q23, gold: 315442, q: "tornar públicos os documentos secretos sobre a organização terrorista FP-25"}
+  - {id: q24, gold: 315758, q: "atualizar as tabelas de substâncias proibidas da lei da droga"}
+  - {id: q25, gold: 357068, q: "regras europeias para empresas cotadas em bolsa e prospetos"}
+  - {id: q26, gold: 315557, q: "empréstimos com juros mais baixos para pessoas com deficiência comprarem casa"}
+  - {id: q27, gold: 356904, q: "baixar o imposto nas consultas do veterinário para cães e gatos"}
+  - {id: q28, gold: 345975, q: "berçários para crianças até aos três anos como parte da educação"}
+  - {id: q29, gold: 356330, q: "emissoras de proximidade no interior e acesso a espaço de propaganda política"}
+  - {id: q30, gold: 315626, q: "quem combate incêndios deve poder reformar-se mais cedo pelo desgaste físico"}

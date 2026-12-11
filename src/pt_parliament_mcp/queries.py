@@ -19,7 +19,9 @@ from .models import (
     PartyInfo,
     PartyVote,
     PartyVotingRecord,
+    PassageMatch,
     SearchResult,
+    TextSearchResult,
     Topic,
     Vote,
 )
@@ -447,3 +449,46 @@ def list_parties(conn: sqlite3.Connection) -> list[PartyInfo]:
             PartyInfo(code=GOVERNMENT, name="Government (author of Propostas de Lei)", n_votes=0, legislatures=[])
         )
     return out
+
+
+def search_text(
+    conn: sqlite3.Connection,
+    index,
+    query: str,
+    *,
+    legislature: str | None = None,
+    party: str | None = None,
+    method: str = "hybrid",
+    limit: int = 10,
+) -> TextSearchResult:
+    """Search the full text of initiatives (see rag.TextIndex)."""
+    if not query or not query.strip():
+        raise QueryError("Empty search query.")
+    if not index.available:
+        raise QueryError(
+            "No full-text index in this database. Run `pt-parliament ingest-texts` and `pt-parliament index` "
+            "(see README), or use search_initiatives to search titles."
+        )
+    allowed = None
+    if legislature or party:
+        sql, args = "SELECT i.ini_id FROM initiatives i WHERE 1=1", []
+        if legislature:
+            sql += " AND i.legislature = ?"
+            args.append(_leg(legislature))
+        if party:
+            sql += " AND i.ini_id IN (SELECT ini_id FROM initiative_authors WHERE party = ?)"
+            args.append(resolve_party(conn, party))
+        allowed = {r[0] for r in conn.execute(sql, args)}
+    used, hits = index.search(query, method=method, allowed=allowed, limit=limit)
+    out = []
+    for ini_id, chunk_id, score in hits:
+        chunk = conn.execute("SELECT seq, text FROM chunks WHERE id = ?", (chunk_id,)).fetchone()
+        out.append(
+            PassageMatch(
+                **_summary(conn, _get_row(conn, ini_id)),
+                passage=chunk["text"],
+                passage_index=chunk["seq"],
+                score=round(score, 5),
+            )
+        )
+    return TextSearchResult(method=used, returned=len(out), initiatives=out)

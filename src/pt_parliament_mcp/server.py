@@ -18,7 +18,15 @@ from pydantic import Field
 from . import __version__
 from . import queries as Q
 from .db import connect, db_path_from_env
-from .models import AgreementResult, InitiativeDetail, InitiativeVotes, PartyVotingRecord, SearchResult
+from .models import (
+    AgreementResult,
+    InitiativeDetail,
+    InitiativeVotes,
+    PartyVotingRecord,
+    SearchResult,
+    TextSearchResult,
+)
+from .rag import Embedder, TextIndex
 
 INSTRUCTIONS = """\
 Data on legislative initiatives and plenary votes of the Portuguese Parliament
@@ -27,8 +35,9 @@ search with Portuguese keywords (e.g. 'habitação', 'nacionalidade', 'eutanási
 Party codes: PS, PSD, CH (Chega), IL, BE, PCP, L (Livre), PAN, CDS-PP, PEV, JPP.
 Legislatures are Roman numerals (XIV = 2019-2022, XV = 2022-2024, XVI = 2024-2025, XVII = 2025-).
 The official XIV data starts at its 2nd session (September 2020); say so when XIV matters.
-Typical flow: search_initiatives -> get_initiative / get_votes; voting_agreement for
-party comparisons. Always cite ini_id and say which vote phase the statistics use.
+Typical flow: search_initiatives (titles) or search_text (full text, for questions about
+content) -> get_initiative / get_votes; voting_agreement for party comparisons.
+Quote search_text passages as evidence. Always cite ini_id and say which vote phase the statistics use.
 """
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
@@ -44,7 +53,7 @@ PhaseArg = Annotated[
 ]
 
 
-def create_server(db_path: str | Path | None = None) -> MCPServer:
+def create_server(db_path: str | Path | None = None, embedder: Embedder | None = None) -> MCPServer:
     path = Path(db_path) if db_path else db_path_from_env()
     _conn: list[sqlite3.Connection] = []
 
@@ -55,6 +64,13 @@ def create_server(db_path: str | Path | None = None) -> MCPServer:
             except FileNotFoundError as e:
                 raise ToolError(str(e)) from e
         return _conn[0]
+
+    _index: list[TextIndex] = []
+
+    def text_index() -> TextIndex:
+        if not _index:
+            _index.append(TextIndex(conn(), embedder))
+        return _index[0]
 
     def run(fn, *args, **kwargs):
         try:
@@ -104,6 +120,31 @@ def create_server(db_path: str | Path | None = None) -> MCPServer:
             result=result,
             limit=limit,
         )
+
+    @mcp.tool(annotations=READ_ONLY)
+    def search_text(
+        query: Annotated[
+            str,
+            Field(
+                description="What the initiative says, as a question or phrase (Portuguese works best), e.g. "
+                "'limitar o alojamento local em zonas de pressão urbanística'."
+            ),
+        ],
+        legislature: Leg = None,
+        party: Annotated[str | None, Field(description="Authoring parliamentary group (code or name).")] = None,
+        method: Annotated[
+            Literal["hybrid", "keyword", "semantic"],
+            Field(description="'hybrid' (default) fuses keyword (BM25) and embedding rankings."),
+        ] = "hybrid",
+        limit: Annotated[int, Field(ge=1, le=30, description="Max initiatives (1-30).")] = 8,
+    ) -> TextSearchResult:
+        """Search the full text of initiatives, not just titles, and return the best-matching passage of each.
+
+        Use it when the question is about what initiatives propose or argue, or when title
+        keywords are not enough. Each result includes ini_id, title, authors, main vote result
+        and the passage to quote.
+        """
+        return run(Q.search_text, text_index(), query, legislature=legislature, party=party, method=method, limit=limit)
 
     @mcp.tool(annotations=READ_ONLY)
     def get_initiative(

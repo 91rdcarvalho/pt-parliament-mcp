@@ -1,6 +1,12 @@
 # Roadmap
 
-## v1 (this release)
+## v0.2: full-text retrieval (this release)
+- `ingest-texts` and `index` commands: passages, FTS5 (BM25) and local embeddings in the same SQLite file.
+- Tool `search_text`: hybrid retrieval with reciprocal rank fusion, best passage per initiative.
+- Retrieval eval (`evals/retrieval.yaml`): 30 content questions, Recall@k and MRR per method.
+- Next: compare transformer embedding models and a cross-encoder reranker against the same eval.
+
+## v0.1
 - Ingest of the official initiatives JSON (XIV–XVII by default) into SQLite + FTS5.
 - Tools: `search_initiatives`, `get_initiative`, `get_votes`, `party_voting_record`, `voting_agreement`.
 - Resources `parliament://legislatures`, `parliament://parties`; prompt `compare_parties`.

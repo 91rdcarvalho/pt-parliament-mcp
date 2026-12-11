@@ -22,6 +22,18 @@ class InitiativeSummary(BaseModel):
     url: str | None = Field(description="Link to the initiative's text on parlamento.pt")
 
 
+class PassageMatch(InitiativeSummary):
+    passage: str = Field(description="The best-matching passage of the initiative's text (about 110 words).")
+    passage_index: int = Field(description="Position of the passage in the text (0 = start).")
+    score: float = Field(description="Fused rank score (reciprocal rank fusion); only comparable within one search.")
+
+
+class TextSearchResult(BaseModel):
+    method: str = Field(description="Ranking used: 'hybrid' (keywords + embeddings), 'keyword' (BM25) or 'semantic'.")
+    returned: int
+    initiatives: list[PassageMatch]
+
+
 class SearchResult(BaseModel):
     total_matches: int
     returned: int

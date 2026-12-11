@@ -7,7 +7,14 @@ from mcp import Client
 
 from pt_parliament_mcp.server import create_server
 
-EXPECTED_TOOLS = {"search_initiatives", "get_initiative", "get_votes", "party_voting_record", "voting_agreement"}
+EXPECTED_TOOLS = {
+    "search_initiatives",
+    "search_text",
+    "get_initiative",
+    "get_votes",
+    "party_voting_record",
+    "voting_agreement",
+}
 
 
 @pytest.fixture()
@@ -59,3 +66,11 @@ async def test_missing_database(tmp_path):
     async with Client(create_server(tmp_path / "nope.db")) as client:
         res = await client.call_tool("search_initiatives", {"query": "x"})
         assert res.is_error and "Database not found" in res.content[0].text
+
+
+async def test_search_text_through_protocol(rag_db_path, fake_embedder):
+    async with Client(create_server(rag_db_path, embedder=fake_embedder)) as client:
+        res = await client.call_tool("search_text", {"query": "abandono de cães e gatos"})
+        assert not res.is_error
+        assert res.structured_content["method"] == "hybrid"
+        assert res.structured_content["initiatives"][0]["ini_id"] == 1005

@@ -21,7 +21,8 @@ predicted by ManifestoBERTa.
 
 | Tool | What it does |
 |---|---|
-| `search_initiatives` | Full-text search (accent-insensitive, Portuguese) with filters for author party, legislature, type, dates and outcome |
+| `search_initiatives` | Keyword search over titles (accent-insensitive, Portuguese) with filters for author party, legislature, type, dates and outcome |
+| `search_text` | **Hybrid retrieval over the full text** of initiatives (BM25 + local embeddings, reciprocal rank fusion). Returns the best passage of each initiative to quote as evidence. Optional: needs `ingest-texts` and `index` |
 | `get_initiative` | Full record: authors, deputies, link to the text, CMP topic, every vote |
 | `get_votes` | Per-party position (favour / against / abstention / absent) for each vote phase, plus deputies who broke ranks |
 | `party_voting_record` | A party's votes and counts, filtered by legislature, keywords and position |
@@ -53,6 +54,13 @@ parlamento.pt open data ──download──▶ Iniciativas<LEG>.json ──inge
   Use `phase="all" | "final" | "generalidade"` to change this.
 - **Unanimous votes** recorded without a party breakdown are left out of agreement rates and reported separately.
 
+- **Full-text search (RAG).** Initiative texts are split into overlapping passages of about 110 words.
+  Each passage is indexed twice: in SQLite FTS5 for keyword (BM25) ranking, and as a local embedding
+  (default `potion-multilingual-128M`, a static multilingual model that embeds about 5,000 passages a second
+  on a laptop CPU, so the 110k-passage index builds in under a minute). `search_text` fuses the two rankings
+  with reciprocal rank fusion and keeps the best passage per initiative, so the assistant can quote it.
+  No API calls: embeddings are computed locally, and vectors live in the same SQLite file.
+
 Schema: `initiatives`, `initiative_authors`, `initiative_deputies`, `votes`, `vote_positions`,
 `vote_dissents`, `initiative_topics`, and an FTS5 index over titles (see [`db.py`](src/pt_parliament_mcp/db.py)).
 
@@ -78,6 +86,15 @@ Optional: attach CMP topics (a CSV with `ini_id` and `cmp_label`/`manifesto_top_
 
 ```bash
 pt-parliament ingest data/raw/*.json --db data/parliament.db --topics my_manifestoberta_topics.csv
+```
+
+Optional: full-text search. It needs the initiatives' texts as CSV files with columns `ini_id` and `text`
+(for example, extracted from the `.docx`/`.pdf` files linked in each initiative's `IniLinkTexto`).
+
+```bash
+pip install -e ".[rag]"
+pt-parliament ingest-texts texts/*.csv --db data/parliament.db
+pt-parliament index --db data/parliament.db        # passages + BM25 + embeddings, about 1 minute
 ```
 
 Try it without a client using the MCP Inspector:
@@ -135,10 +152,33 @@ ruff check . && ruff format --check .
   (for example, PS abstaining on the 2026 Budget).
 - **CI** runs lint, tests and evals on Python 3.10–3.13 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
+## Retrieval evaluation
+
+Does full-text search actually find what people ask about? [`evals/retrieval.yaml`](evals/retrieval.yaml)
+has 30 questions, each written from the explanatory memorandum of a randomly sampled initiative
+(XV–XVII), avoiding the words of its title where possible. A hit means the source initiative is
+in the top *k*. Index: 7,244 texts, 109,548 passages.
+
+| Method | Recall@1 | Recall@5 | Recall@10 | MRR@10 | ms/query |
+|---|---|---|---|---|---|
+| Title search (v0.1) | 0.07 | 0.13 | 0.17 | 0.09 | 2 |
+| Keyword, full text (BM25) | 0.33 | 0.47 | 0.63 | 0.42 | 66 |
+| Semantic (embeddings) | 0.10 | 0.33 | 0.47 | 0.20 | 29 |
+| **Hybrid (BM25 + embeddings, RRF)** | 0.20 | **0.53** | **0.73** | 0.36 | 50 |
+
+- Searching full text instead of titles is the big win: Recall@10 goes from 0.17 to 0.73.
+- Hybrid finds the most initiatives in the top 5 and 10, but keyword search ranks the right one first more
+  often. The fast static embedding model is the weak component; a transformer model would likely help,
+  at roughly 300 times the indexing time on CPU (`pt-parliament index --model ...`).
+- The numbers are a lower bound: only the source initiative counts as relevant, even when another
+  party's bill on the same subject is also a good answer. 30 questions is a small sample.
+
+Reproduce with `python evals/run_retrieval_eval.py --db data/parliament.db`.
+
 ## Limitations
 
 - Statistics are about **parliamentary group positions**. Individual deputies appear only when they broke ranks.
-- Keyword topics match **titles** only, so they can miss relevant initiatives. CMP topics depend on classifier quality.
+- The `topic` filters of `voting_agreement` and `party_voting_record` match **titles** only; use `search_text` to find initiatives by content. CMP topics depend on classifier quality.
 - The official XIV file starts at the 2nd legislative session (September 2020), so XIV is incomplete.
   The full database has 7,768 initiatives and 8,651 votes (XIV–XVII, as of December 2026).
 - Initiatives are grouped by the legislature they were submitted in. Citizens' initiatives do not lapse,
@@ -147,7 +187,8 @@ ruff check . && ruff format --check .
 
 ## Roadmap
 
-`party_position`, which estimates party positions from sentence-level ManifestoBERTa CMP categories, is planned for v2.
+Next for retrieval: compare transformer embedding models and a reranker on the same eval. After that, `party_position`,
+which estimates party positions from sentence-level ManifestoBERTa CMP categories.
 See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Data and license
