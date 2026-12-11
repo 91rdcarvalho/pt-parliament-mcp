@@ -4,7 +4,8 @@
 - `ingest-texts` and `index` commands: passages, FTS5 (BM25) and local embeddings in the same SQLite file.
 - Tool `search_text`: hybrid retrieval with reciprocal rank fusion, best passage per initiative.
 - Retrieval eval (`evals/retrieval.yaml`): 30 content questions, Recall@k and MRR per method.
-- Next: compare transformer embedding models and a cross-encoder reranker against the same eval.
+- Embedding backends: fastembed (static, fast) or sentence-transformers (E5, best scores).
+- Next: a cross-encoder reranker and a larger question set.
 
 ## v0.1
 - Ingest of the official initiatives JSON (XIV–XVII by default) into SQLite + FTS5.

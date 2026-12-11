@@ -37,7 +37,11 @@ def main(argv: list[str] | None = None) -> None:
 
     x = sub.add_parser("index", help="Split texts into passages, build BM25 and embedding indexes")
     x.add_argument("--db", type=Path, default=None)
-    x.add_argument("--model", default=None, help="fastembed model name (default: potion-multilingual-128M)")
+    x.add_argument(
+        "--model",
+        default=None,
+        help="Embedding model: a fastembed model, or any sentence-transformers model such as intfloat/multilingual-e5-small (default: potion-multilingual-128M)",
+    )
     x.add_argument("--no-embeddings", action="store_true", help="Keyword (BM25) index only")
 
     sub.add_parser("serve", help="Run the MCP server over stdio")
@@ -58,10 +62,10 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Texts in {db}: {ingest_texts(conn, args.csv_files)}")
     elif args.cmd == "index":
         from .db import connect
-        from .rag import DEFAULT_MODEL, FastEmbedder, build_index
+        from .rag import DEFAULT_MODEL, build_index, load_embedder
 
         db = args.db or db_path_from_env()
-        embedder = None if args.no_embeddings else FastEmbedder(args.model or DEFAULT_MODEL)
+        embedder = None if args.no_embeddings else load_embedder(args.model or DEFAULT_MODEL)
         print(f"Index in {db}: {build_index(connect(db), embedder)}")
     else:
         from .server import main as serve

@@ -60,7 +60,10 @@ STOPWORDS_PT = set(
 class Embedder(Protocol):
     model_name: str
 
-    def embed(self, texts: Sequence[str]):  # -> np.ndarray (n, dim), L2-normalised float32
+    def embed(self, texts: Sequence[str]):  # passages -> np.ndarray (n, dim), L2-normalised float32
+        ...
+
+    def embed_query(self, texts: Sequence[str]):  # queries; same as embed for symmetric models
         ...
 
 
@@ -78,6 +81,47 @@ class FastEmbedder:
 
         vecs = np.asarray(list(self._model.embed(list(texts), batch_size=64)), dtype=np.float32)
         return vecs / np.maximum(np.linalg.norm(vecs, axis=1, keepdims=True), 1e-12)
+
+    embed_query = embed
+
+
+class SentenceTransformerEmbedder:
+    """Transformer embeddings via sentence-transformers, on the Apple GPU (MPS) or CUDA when available.
+
+    E5 models are trained with "query: " / "passage: " prefixes, which are added automatically.
+    """
+
+    def __init__(self, model_name: str, max_seq_length: int = 256):
+        import torch
+        from sentence_transformers import SentenceTransformer
+
+        device = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
+        self.model_name = model_name
+        try:  # use the cached copy without network calls; download only the first time
+            self._model = SentenceTransformer(model_name, device=device, local_files_only=True)
+        except OSError:
+            self._model = SentenceTransformer(model_name, device=device)
+        self._model.max_seq_length = max_seq_length
+        self._e5 = "e5" in model_name.lower()
+
+    def _encode(self, texts: Sequence[str], prefix: str):
+        texts = [prefix + t for t in texts] if self._e5 else list(texts)
+        return self._model.encode(texts, batch_size=64, normalize_embeddings=True, convert_to_numpy=True)
+
+    def embed(self, texts: Sequence[str]):
+        return self._encode(texts, "passage: ")
+
+    def embed_query(self, texts: Sequence[str]):
+        return self._encode(texts, "query: ")
+
+
+def load_embedder(model_name: str) -> Embedder:
+    """fastembed for the models it ships (fast, ONNX); sentence-transformers for any other."""
+    from fastembed import TextEmbedding
+
+    if model_name in {m["model"] for m in TextEmbedding.list_supported_models()}:
+        return FastEmbedder(model_name)
+    return SentenceTransformerEmbedder(model_name)
 
 
 # --------------------------------------------------------------------------- ingest and index
@@ -208,7 +252,7 @@ class TextIndex:
     def _get_embedder(self):
         if self.embedder is None and self.model:
             try:
-                self.embedder = FastEmbedder(self.model)
+                self.embedder = load_embedder(self.model)
             except ImportError:
                 return None
         return self.embedder
@@ -237,7 +281,8 @@ class TextIndex:
         import numpy as np
 
         ids, matrix = self._load_matrix()
-        qv = self._get_embedder().embed([query])[0]
+        emb = self._get_embedder()
+        qv = (emb.embed_query if hasattr(emb, "embed_query") else emb.embed)([query])[0]
         scores = matrix @ qv
         if allowed is not None:
             ini_of = self._chunk_ini()

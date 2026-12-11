@@ -56,8 +56,8 @@ parlamento.pt open data ──download──▶ Iniciativas<LEG>.json ──inge
 
 - **Full-text search (RAG).** Initiative texts are split into overlapping passages of about 110 words.
   Each passage is indexed twice: in SQLite FTS5 for keyword (BM25) ranking, and as a local embedding
-  (default `potion-multilingual-128M`, a static multilingual model that embeds about 5,000 passages a second
-  on a laptop CPU, so the 110k-passage index builds in under a minute). `search_text` fuses the two rankings
+  (default `potion-multilingual-128M`, a static model that indexes the 110k passages in under a minute on a laptop CPU;
+  or any sentence-transformers model, such as `multilingual-e5-small`, which scores better). `search_text` fuses the two rankings
   with reciprocal rank fusion and keeps the best passage per initiative, so the assistant can quote it.
   No API calls: embeddings are computed locally, and vectors live in the same SQLite file.
 
@@ -94,7 +94,14 @@ Optional: full-text search. It needs the initiatives' texts as CSV files with co
 ```bash
 pip install -e ".[rag]"
 pt-parliament ingest-texts texts/*.csv --db data/parliament.db
-pt-parliament index --db data/parliament.db        # passages + BM25 + embeddings, about 1 minute
+pt-parliament index --db data/parliament.db        # passages + BM25 + fast static embeddings, about 1 minute
+```
+
+For the best results (see the evaluation below), use a transformer model. It needs `pip install -e ".[rag-transformers]"`
+and takes longer to index (45 minutes on an M1 GPU):
+
+```bash
+pt-parliament index --db data/parliament.db --model intfloat/multilingual-e5-small
 ```
 
 Try it without a client using the MCP Inspector:
@@ -159,19 +166,24 @@ has 30 questions, each written from the explanatory memorandum of a randomly sam
 (XV–XVII), avoiding the words of its title where possible. A hit means the source initiative is
 in the top *k*. Index: 7,244 texts, 109,548 passages.
 
-| Method | Recall@1 | Recall@5 | Recall@10 | MRR@10 | ms/query |
+| Method | Embeddings | Recall@1 | Recall@5 | Recall@10 | MRR@10 |
 |---|---|---|---|---|---|
-| Title search (v0.1) | 0.07 | 0.13 | 0.17 | 0.09 | 2 |
-| Keyword, full text (BM25) | 0.33 | 0.47 | 0.63 | 0.42 | 66 |
-| Semantic (embeddings) | 0.10 | 0.33 | 0.47 | 0.20 | 29 |
-| **Hybrid (BM25 + embeddings, RRF)** | 0.20 | **0.53** | **0.73** | 0.36 | 50 |
+| Title search (v0.1) | none | 0.07 | 0.13 | 0.17 | 0.09 |
+| Keyword, full text (BM25) | none | 0.33 | 0.47 | 0.63 | 0.42 |
+| Semantic | potion-multilingual-128M (static) | 0.10 | 0.33 | 0.47 | 0.20 |
+| Hybrid | potion-multilingual-128M (static) | 0.20 | 0.53 | 0.73 | 0.36 |
+| Semantic | multilingual-e5-small (transformer) | 0.17 | 0.57 | 0.63 | 0.31 |
+| **Hybrid** | **multilingual-e5-small (transformer)** | 0.30 | **0.63** | **0.73** | **0.45** |
 
 - Searching full text instead of titles is the big win: Recall@10 goes from 0.17 to 0.73.
-- Hybrid finds the most initiatives in the top 5 and 10, but keyword search ranks the right one first more
-  often. The fast static embedding model is the weak component; a transformer model would likely help,
-  at roughly 300 times the indexing time on CPU (`pt-parliament index --model ...`).
+- A retrieval-trained transformer (E5) makes semantic search much stronger (Recall@5 0.33 → 0.57), and
+  hybrid with E5 is the best method overall. Keyword search is still as good at rank 1, which is why fusing
+  both rankings pays off.
+- The trade-off is indexing time: the static model embeds 110k passages in under a minute on a laptop CPU;
+  E5-small took 45 minutes on an M1 GPU (MPS). Queries take under 100 ms either way.
 - The numbers are a lower bound: only the source initiative counts as relevant, even when another
-  party's bill on the same subject is also a good answer. 30 questions is a small sample.
+  party's bill on the same subject is also a good answer. 30 questions is a small sample, so differences
+  of one or two questions (0.03–0.07) are within noise.
 
 Reproduce with `python evals/run_retrieval_eval.py --db data/parliament.db`.
 
@@ -187,7 +199,7 @@ Reproduce with `python evals/run_retrieval_eval.py --db data/parliament.db`.
 
 ## Roadmap
 
-Next for retrieval: compare transformer embedding models and a reranker on the same eval. After that, `party_position`,
+Next for retrieval: a cross-encoder reranker and a larger question set. After that, `party_position`,
 which estimates party positions from sentence-level ManifestoBERTa CMP categories.
 See [docs/ROADMAP.md](docs/ROADMAP.md).
 
