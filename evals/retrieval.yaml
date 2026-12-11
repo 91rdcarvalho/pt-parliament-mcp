@@ -1,5 +1,10 @@
 # Retrieval eval: can the search find the initiative a question is about?
 #
+# Two question types:
+#   paraphrase: what the initiative is about, in a citizen's words, avoiding title words (q01-q30, p31-p75)
+#   fact:       a specific detail from the text: a name, number, law, place or organisation (f01-f30)
+# Set 1 (q01-q30): seed 7, XV-XVII. Set 2 (p31-p75, f01-f30): seed 11, XIV-XVII, excluding set 1.
+#
 # 30 initiatives were sampled at random (seed 7) from XV, XVI and XVII: bills and resolutions
 # with 2,500-40,000 characters of text. For each, a question was written from its explanatory
 # memorandum, as a citizen or journalist might ask it, avoiding the words of its title where
@@ -10,33 +15,111 @@
 #   python evals/run_retrieval_eval.py --db ~/.pt-parliament-mcp/parliament.db
 
 queries:
-  - {id: q01, gold: 121492, q: "crianças que assistem a agressões entre os pais em casa devem ser consideradas vítimas"}
-  - {id: q02, gold: 121556, q: "duração mínima dos contratos de renda e especulação imobiliária"}
-  - {id: q03, gold: 263445, q: "votos desperdiçados que não elegem deputados nas legislativas"}
-  - {id: q04, gold: 152177, q: "benefícios fiscais para empresas que investem na transição climática"}
-  - {id: q05, gold: 121443, q: "terrenos poluídos e remediação da contaminação do solo"}
-  - {id: q06, gold: 152411, q: "trabalhadores com doenças que vão e voltam, como crises recorrentes, e o subsídio de doença"}
-  - {id: q07, gold: 152013, q: "valorizar a Serra da Estrela e o seu plano de ordenamento"}
-  - {id: q08, gold: 253365, q: "homenagear os desportistas com deficiência com uma data nacional"}
-  - {id: q09, gold: 172941, q: "partidos isentos de impostos e o financiamento público das campanhas"}
-  - {id: q10, gold: 131647, q: "falta de médicos obstetras e mortes em urgências de hospitais do interior"}
-  - {id: q11, gold: 284032, q: "ensino universitário gratuito e o artigo 74.º da Constituição"}
-  - {id: q12, gold: 314722, q: "produtores de leite com dificuldade em escoar a produção"}
-  - {id: q13, gold: 304355, q: "acesso à saúde oral no SNS e contratação de dentistas"}
-  - {id: q14, gold: 314665, q: "como aumentar a participação dos emigrantes nas eleições"}
-  - {id: q15, gold: 284038, q: "complemento pago pelas empresas para despesas com a educação dos filhos dos trabalhadores"}
-  - {id: q16, gold: 263776, q: "atrasos na aprovação de medicamentos inovadores para doentes oncológicos"}
-  - {id: q17, gold: 304273, q: "bielorrussos em Portugal sem documentos porque os consulados deixaram de emitir passaportes"}
-  - {id: q18, gold: 263839, q: "floresta municipal em Ovar gerida pelo ICNF desde 1920"}
-  - {id: q19, gold: 304185, q: "eleições presidenciais na Venezuela sem divulgação das atas"}
-  - {id: q20, gold: 314464, q: "alternativas aos lares para que os idosos possam viver em casa"}
-  - {id: q21, gold: 356073, q: "avisos por telemóvel à população durante tempestades como a de Leiria"}
-  - {id: q22, gold: 356197, q: "violência dos agentes de imigração norte-americanos em Minneapolis"}
-  - {id: q23, gold: 315442, q: "tornar públicos os documentos secretos sobre a organização terrorista FP-25"}
-  - {id: q24, gold: 315758, q: "atualizar as tabelas de substâncias proibidas da lei da droga"}
-  - {id: q25, gold: 357068, q: "regras europeias para empresas cotadas em bolsa e prospetos"}
-  - {id: q26, gold: 315557, q: "empréstimos com juros mais baixos para pessoas com deficiência comprarem casa"}
-  - {id: q27, gold: 356904, q: "baixar o imposto nas consultas do veterinário para cães e gatos"}
-  - {id: q28, gold: 345975, q: "berçários para crianças até aos três anos como parte da educação"}
-  - {id: q29, gold: 356330, q: "emissoras de proximidade no interior e acesso a espaço de propaganda política"}
-  - {id: q30, gold: 315626, q: "quem combate incêndios deve poder reformar-se mais cedo pelo desgaste físico"}
+  - {type: paraphrase, id: q01, gold: 121492, q: "crianças que assistem a agressões entre os pais em casa devem ser consideradas vítimas"}
+  - {type: paraphrase, id: q02, gold: 121556, q: "duração mínima dos contratos de renda e especulação imobiliária"}
+  - {type: paraphrase, id: q03, gold: 263445, q: "votos desperdiçados que não elegem deputados nas legislativas"}
+  - {type: paraphrase, id: q04, gold: 152177, q: "benefícios fiscais para empresas que investem na transição climática"}
+  - {type: paraphrase, id: q05, gold: 121443, q: "terrenos poluídos e remediação da contaminação do solo"}
+  - {type: paraphrase, id: q06, gold: 152411, q: "trabalhadores com doenças que vão e voltam, como crises recorrentes, e o subsídio de doença"}
+  - {type: paraphrase, id: q07, gold: 152013, q: "valorizar a Serra da Estrela e o seu plano de ordenamento"}
+  - {type: paraphrase, id: q08, gold: 253365, q: "homenagear os desportistas com deficiência com uma data nacional"}
+  - {type: paraphrase, id: q09, gold: 172941, q: "partidos isentos de impostos e o financiamento público das campanhas"}
+  - {type: paraphrase, id: q10, gold: 131647, q: "falta de médicos obstetras e mortes em urgências de hospitais do interior"}
+  - {type: paraphrase, id: q11, gold: 284032, q: "ensino universitário gratuito e o artigo 74.º da Constituição"}
+  - {type: paraphrase, id: q12, gold: 314722, q: "produtores de leite com dificuldade em escoar a produção"}
+  - {type: paraphrase, id: q13, gold: 304355, q: "acesso à saúde oral no SNS e contratação de dentistas"}
+  - {type: paraphrase, id: q14, gold: 314665, q: "como aumentar a participação dos emigrantes nas eleições"}
+  - {type: paraphrase, id: q15, gold: 284038, q: "complemento pago pelas empresas para despesas com a educação dos filhos dos trabalhadores"}
+  - {type: paraphrase, id: q16, gold: 263776, q: "atrasos na aprovação de medicamentos inovadores para doentes oncológicos"}
+  - {type: paraphrase, id: q17, gold: 304273, q: "bielorrussos em Portugal sem documentos porque os consulados deixaram de emitir passaportes"}
+  - {type: paraphrase, id: q18, gold: 263839, q: "floresta municipal em Ovar gerida pelo ICNF desde 1920"}
+  - {type: paraphrase, id: q19, gold: 304185, q: "eleições presidenciais na Venezuela sem divulgação das atas"}
+  - {type: paraphrase, id: q20, gold: 314464, q: "alternativas aos lares para que os idosos possam viver em casa"}
+  - {type: paraphrase, id: q21, gold: 356073, q: "avisos por telemóvel à população durante tempestades como a de Leiria"}
+  - {type: paraphrase, id: q22, gold: 356197, q: "violência dos agentes de imigração norte-americanos em Minneapolis"}
+  - {type: paraphrase, id: q23, gold: 315442, q: "tornar públicos os documentos secretos sobre a organização terrorista FP-25"}
+  - {type: paraphrase, id: q24, gold: 315758, q: "atualizar as tabelas de substâncias proibidas da lei da droga"}
+  - {type: paraphrase, id: q25, gold: 357068, q: "regras europeias para empresas cotadas em bolsa e prospetos"}
+  - {type: paraphrase, id: q26, gold: 315557, q: "empréstimos com juros mais baixos para pessoas com deficiência comprarem casa"}
+  - {type: paraphrase, id: q27, gold: 356904, q: "baixar o imposto nas consultas do veterinário para cães e gatos"}
+  - {type: paraphrase, id: q28, gold: 345975, q: "berçários para crianças até aos três anos como parte da educação"}
+  - {type: paraphrase, id: q29, gold: 356330, q: "emissoras de proximidade no interior e acesso a espaço de propaganda política"}
+  - {type: paraphrase, id: q30, gold: 315626, q: "quem combate incêndios deve poder reformar-se mais cedo pelo desgaste físico"}
+
+  # --- set 2: paraphrase, XIV-XVII
+  - {type: paraphrase, id: p31, gold: 152725, q: "seguro ou fundo para proteger as pessoas contra sismos e catástrofes naturais"}
+  - {type: paraphrase, id: p32, gold: 45650, q: "onde deixar os filhos quando as escolas fecham durante a pandemia"}
+  - {type: paraphrase, id: p33, gold: 315234, q: "direitos de estrangeiros sem papéis quando são detidos"}
+  - {type: paraphrase, id: p34, gold: 304369, q: "buracos e obstáculos nas estradas que causam acidentes"}
+  - {type: paraphrase, id: p35, gold: 131653, q: "ordens profissionais a restringir o acesso às profissões"}
+  - {type: paraphrase, id: p36, gold: 294144, q: "localidade das Caldas da Rainha com foral de D. Manuel passar a vila"}
+  - {type: paraphrase, id: p37, gold: 263835, q: "contratar investigadores com doutoramento nos laboratórios públicos"}
+  - {type: paraphrase, id: p38, gold: 315644, q: "meios para o organismo que investiga acidentes de avião e de comboio"}
+  - {type: paraphrase, id: p39, gold: 121016, q: "acordo de mobilidade da CPLP deve ser votado pelo parlamento"}
+  - {type: paraphrase, id: p40, gold: 315562, q: "prevenir a radicalização de jovens na internet"}
+  - {type: paraphrase, id: p41, gold: 315018, q: "regras de comportamento para quem trabalha na Assembleia"}
+  - {type: paraphrase, id: p42, gold: 151987, q: "apoio extra ao alojamento dos estudantes universitários deslocados"}
+  - {type: paraphrase, id: p43, gold: 45521, q: "lei-quadro sobre alterações climáticas e neutralidade carbónica"}
+  - {type: paraphrase, id: p44, gold: 152419, q: "acabar com as portagens na autoestrada entre Aveiro e Vilar Formoso"}
+  - {type: paraphrase, id: p45, gold: 315296, q: "solução de dois Estados para Israel e a Palestina"}
+  - {type: paraphrase, id: p46, gold: 121422, q: "reformas estruturais a incluir no plano estratégico enviado a Bruxelas em 2022"}
+  - {type: paraphrase, id: p47, gold: 152222, q: "limites às visitas de familiares nos hospitais depois da covid"}
+  - {type: paraphrase, id: p48, gold: 356656, q: "pais que faltam ao trabalho para cuidar de filhos doentes"}
+  - {type: paraphrase, id: p49, gold: 304243, q: "droga e agressões dentro das escolas"}
+  - {type: paraphrase, id: p50, gold: 263863, q: "renovação dos títulos de residência de imigrantes depois do fim do SEF"}
+  - {type: paraphrase, id: p51, gold: 263645, q: "deixar de pagar portagens aos poucos por causa da inflação"}
+  - {type: paraphrase, id: p52, gold: 294121, q: "câmaras municipais não devem financiar corridas de touros"}
+  - {type: paraphrase, id: p53, gold: 377272, q: "descida do IRS que o parlamento autoriza o Governo a fazer"}
+  - {type: paraphrase, id: p54, gold: 110816, q: "estudantes desportistas das ilhas e o acesso ao ensino superior"}
+  - {type: paraphrase, id: p55, gold: 173079, q: "imigrantes de países lusófonos votarem em consultas populares municipais"}
+  - {type: paraphrase, id: p56, gold: 110706, q: "plano de investimento público para recuperar a economia depois da pandemia"}
+  - {type: paraphrase, id: p57, gold: 356985, q: "dar uso aos edifícios do Estado que estão vazios"}
+  - {type: paraphrase, id: p58, gold: 152734, q: "desconto dos polícias e militares da GNR para o subsistema de saúde"}
+  - {type: paraphrase, id: p59, gold: 152068, q: "aulas de língua portuguesa para os filhos de emigrantes"}
+  - {type: paraphrase, id: p60, gold: 315001, q: "rever o plano de fundos europeus de recuperação para investir em casas"}
+  - {type: paraphrase, id: p61, gold: 304230, q: "solidariedade com as iranianas depois da morte de Mahsa Amini"}
+  - {type: paraphrase, id: p62, gold: 356896, q: "apostas online e dependência do jogo"}
+  - {type: paraphrase, id: p63, gold: 356725, q: "menos voos para os Açores e o impacto na economia das ilhas"}
+  - {type: paraphrase, id: p64, gold: 172935, q: "apoio a pessoas com deficiência que dependem de terceiros"}
+  - {type: paraphrase, id: p65, gold: 356399, q: "contratar civis para as tarefas administrativas das polícias"}
+  - {type: paraphrase, id: p66, gold: 45420, q: "obras no hospital de Ovar depois da cerca sanitária"}
+  - {type: paraphrase, id: p67, gold: 45460, q: "seguro obrigatório contra granizo e geada para os agricultores"}
+  - {type: paraphrase, id: p68, gold: 121126, q: "mais dias de faltas ao trabalho quando morre um familiar"}
+  - {type: paraphrase, id: p69, gold: 110762, q: "imigrantes explorados na agricultura em Odemira"}
+  - {type: paraphrase, id: p70, gold: 110655, q: "aproveitar melhor o aeroporto de Beja"}
+  - {type: paraphrase, id: p71, gold: 110815, q: "adiar o reembolso de apoios a empresas durante o confinamento"}
+  - {type: paraphrase, id: p72, gold: 110311, q: "achados arqueológicos nas obras da catedral de Lisboa"}
+  - {type: paraphrase, id: p73, gold: 45308, q: "cláusulas abusivas em contratos que o consumidor não pode negociar"}
+  - {type: paraphrase, id: p74, gold: 110584, q: "subsídio de risco para a polícia municipal durante a pandemia"}
+  - {type: paraphrase, id: p75, gold: 110412, q: "rendas das lojas nos centros comerciais durante a pandemia"}
+
+  # --- set 2: specific facts (names, numbers, laws, places)
+  - {type: fact, id: f01, gold: 172844, q: "Maria Lúcia Amaral única vice-presidente do Tribunal Constitucional"}
+  - {type: fact, id: f02, gold: 304373, q: "relatórios anuais de avaliação da atividade das CPCJ"}
+  - {type: fact, id: f03, gold: 356682, q: "acompanhamento de doentes com demência, proposta do PCP de maio de 2026"}
+  - {type: fact, id: f05, gold: 356563, q: "isenção fiscal das compensações às vítimas de abusos na Igreja Católica"}
+  - {type: fact, id: f06, gold: 314630, q: "licença parental de profissionais de saúde paga a 100% da retribuição"}
+  - {type: fact, id: f07, gold: 172872, q: "seca: medidas do PCP para a produção agrícola e pecuária"}
+  - {type: fact, id: f08, gold: 304239, q: "colegialidade e elegibilidade na direção e gestão das escolas"}
+  - {type: fact, id: f09, gold: 304301, q: "Federação Mundial de Obesidade: 39% dos portugueses obesos em 2035"}
+  - {type: fact, id: f10, gold: 356831, q: "GAPiX e a pista do aeroporto do Pico"}
+  - {type: fact, id: f11, gold: 152613, q: "isolamento de base no Hospital Oriental de Lisboa"}
+  - {type: fact, id: f12, gold: 315388, q: "Museu Militar do Porto instalado em 1977"}
+  - {type: fact, id: f13, gold: 131778, q: "coeficientes de atualização de rendas do Aviso 17989/2021"}
+  - {type: fact, id: f14, gold: 152436, q: "valorização remuneratória dos militares das Forças Armadas"}
+  - {type: fact, id: f15, gold: 151892, q: "indicadores de desempenho no financiamento das instituições de ensino superior"}
+  - {type: fact, id: f16, gold: 315008, q: "lesões e doenças laborais provocadas pelo calor"}
+  - {type: fact, id: f17, gold: 121324, q: "sistema de avaliação do desempenho da Administração Pública criado em 2007"}
+  - {type: fact, id: f18, gold: 356476, q: "subsídio de funeral até três vezes o IAS na morte de um menor"}
+  - {type: fact, id: f19, gold: 263680, q: "Decreto-Lei 154/2013 e os projetos PIN"}
+  - {type: fact, id: f20, gold: 273967, q: "CGTP e o custo pago pelo empregador no recibo de vencimento"}
+  - {type: fact, id: f21, gold: 315230, q: "revogar o artigo 236.º da Lei 82/2023"}
+  - {type: fact, id: f22, gold: 377336, q: "povoação de Nine passar a vila"}
+  - {type: fact, id: f23, gold: 110695, q: "campanhas de informação sobre alimentação propostas pelo PAN em abril de 2021"}
+  - {type: fact, id: f24, gold: 120878, q: "resolução anual da Assembleia Geral da ONU desde 1994 sobre a autodeterminação palestiniana"}
+  - {type: fact, id: f25, gold: 45760, q: "pradarias marinhas, sapais e florestas de macroalgas"}
+  - {type: fact, id: f26, gold: 45500, q: "serra de Carnaxide como paisagem protegida"}
+  - {type: fact, id: f27, gold: 110377, q: "linha telefónica para dúvidas sobre o SMS de marcação da vacina covid"}
+  - {type: fact, id: f28, gold: 45309, q: "banco de horas grupal e adaptabilidade grupal"}
+  - {type: fact, id: f29, gold: 110559, q: "PSI quando a incapacidade é certificada depois dos 55 anos"}
+  - {type: fact, id: f30, gold: 121028, q: "renovação automática do arrendamento no artigo 1096.º do Código Civil"}

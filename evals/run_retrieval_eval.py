@@ -32,6 +32,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", required=True)
     ap.add_argument("--file", default=HERE / "retrieval.yaml")
+    ap.add_argument("--boot", type=int, default=2000, help="bootstrap resamples")
     args = ap.parse_args()
 
     conn = Q.prepare(connect(args.db, read_only=True))
@@ -58,19 +59,63 @@ def main() -> None:
         ms = (time.perf_counter() - t0) / len(items) * 1000
         results[m] = (ranks, ms)
 
-    print("| Method | Recall@1 | Recall@5 | Recall@10 | MRR@10 | ms/query |")
-    print("|---|---|---|---|---|---|")
-    for m, (ranks, ms) in results.items():
-        n = len(ranks)
+    report(results, items, args.boot)
 
-        def rec(k, ranks=ranks, n=n):
-            return sum(1 for r in ranks if r and r <= k) / n
 
-        mrr = sum(1 / r for r in ranks if r) / n
-        print(f"| {m} | {rec(1):.2f} | {rec(5):.2f} | {rec(10):.2f} | {mrr:.2f} | {ms:.0f} |")
+def metrics(ranks) -> dict[str, float]:
+    n = len(ranks)
+    out = {f"R@{k}": sum(1 for r in ranks if r and r <= k) / n for k in (1, 5, 10)}
+    out["MRR"] = sum(1 / r for r in ranks if r) / n
+    return out
 
-    misses = [it["id"] for it, r in zip(items, results[methods[-1]][0], strict=True) if not r]
-    print(f"\nNot found in top 10 by {methods[-1]}: {', '.join(misses) or 'none'}")
+
+def bootstrap(ranks_by_method, n_boot: int, seed: int = 0):
+    """Percentile intervals per method, plus paired differences, resampling the same questions."""
+    import random
+
+    rng = random.Random(seed)
+    n = len(next(iter(ranks_by_method.values())))
+    samples = {m: [] for m in ranks_by_method}
+    for _ in range(n_boot):
+        idx = [rng.randrange(n) for _ in range(n)]
+        for m, ranks in ranks_by_method.items():
+            samples[m].append(metrics([ranks[i] for i in idx]))
+    return samples
+
+
+def ci(values, lo=0.025, hi=0.975):
+    v = sorted(values)
+    return v[int(lo * len(v))], v[min(int(hi * len(v)), len(v) - 1)]
+
+
+def report(results, items, n_boot) -> None:
+    groups = {"all": list(range(len(items)))}
+    for t in sorted({it.get("type", "paraphrase") for it in items}):
+        groups[t] = [i for i, it in enumerate(items) if it.get("type", "paraphrase") == t]
+    for g, idx in groups.items():
+        ranks = {m: [r[i] for i in idx] for m, (r, _) in results.items()}
+        samples = bootstrap(ranks, n_boot)
+        print(f"\n### {g} ({len(idx)} questions), 95% bootstrap intervals\n")
+        print("| Method | Recall@1 | Recall@5 | Recall@10 | MRR@10 |")
+        print("|---|---|---|---|---|")
+        for m, rk in ranks.items():
+            point = metrics(rk)
+            cells = []
+            for key in ("R@1", "R@5", "R@10", "MRR"):
+                lo, hi = ci([s[key] for s in samples[m]])
+                cells.append(f"{point[key]:.2f} [{lo:.2f}–{hi:.2f}]")
+            print(f"| {m} | " + " | ".join(cells) + " |")
+        if "hybrid" in ranks and "keyword" in ranks:
+            for key in ("R@5", "R@10", "MRR"):
+                diffs = [a[key] - b[key] for a, b in zip(samples["hybrid"], samples["keyword"], strict=True)]
+                d = metrics(ranks["hybrid"])[key] - metrics(ranks["keyword"])[key]
+                lo, hi = ci(diffs)
+                print(f"hybrid − keyword, {key}: {d:+.2f} [{lo:+.2f}, {hi:+.2f}]")
+    ms = ", ".join(f"{m} {t:.0f}" for m, (_, t) in results.items())
+    print(f"\nms/query: {ms}")
+    last = list(results)[-1]
+    misses = [it["id"] for it, r in zip(items, results[last][0], strict=True) if not r]
+    print(f"Not in top 10 ({last}): {', '.join(misses) or 'none'}")
 
 
 if __name__ == "__main__":

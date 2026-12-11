@@ -3,9 +3,9 @@
 ## v0.2: full-text retrieval (this release)
 - `ingest-texts` and `index` commands: passages, FTS5 (BM25) and local embeddings in the same SQLite file.
 - Tool `search_text`: hybrid retrieval with reciprocal rank fusion, best passage per initiative.
-- Retrieval eval (`evals/retrieval.yaml`): 30 content questions, Recall@k and MRR per method.
+- Retrieval eval (`evals/retrieval.yaml`): 104 paraphrase and fact questions, Recall@k and MRR per method, bootstrap intervals.
 - Embedding backends: fastembed (static, fast) or sentence-transformers (E5, best scores).
-- Next: a cross-encoder reranker and a larger question set.
+- Next: topic questions with pooled relevance judgements (nDCG), then a cross-encoder reranker.
 
 ## v0.1
 - Ingest of the official initiatives JSON (XIV–XVII by default) into SQLite + FTS5.

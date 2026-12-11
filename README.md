@@ -162,30 +162,47 @@ ruff check . && ruff format --check .
 ## Retrieval evaluation
 
 Does full-text search actually find what people ask about? [`evals/retrieval.yaml`](evals/retrieval.yaml)
-has 30 questions, each written from the explanatory memorandum of a randomly sampled initiative
-(XV–XVII), avoiding the words of its title where possible. A hit means the source initiative is
-in the top *k*. Index: 7,244 texts, 109,548 passages.
+has 104 questions about randomly sampled initiatives from all four legislatures, of two types:
 
-| Method | Embeddings | Recall@1 | Recall@5 | Recall@10 | MRR@10 |
-|---|---|---|---|---|---|
-| Title search (v0.1) | none | 0.07 | 0.13 | 0.17 | 0.09 |
-| Keyword, full text (BM25) | none | 0.33 | 0.47 | 0.63 | 0.42 |
-| Semantic | potion-multilingual-128M (static) | 0.10 | 0.33 | 0.47 | 0.20 |
-| Hybrid | potion-multilingual-128M (static) | 0.20 | 0.53 | 0.73 | 0.36 |
-| Semantic | multilingual-e5-small (transformer) | 0.17 | 0.57 | 0.63 | 0.31 |
-| **Hybrid** | **multilingual-e5-small (transformer)** | 0.30 | **0.63** | **0.73** | **0.45** |
+- **Paraphrase (75):** what the initiative is about, in a citizen's words, avoiding the words of its title
+  where possible ("onde deixar os filhos quando as escolas fecham durante a pandemia").
+- **Fact (29):** a specific detail from the text: a name, number, law, place or organisation
+  ("Decreto-Lei 154/2013 e os projetos PIN").
 
-- Searching full text instead of titles is the big win: Recall@10 goes from 0.17 to 0.73.
-- A retrieval-trained transformer (E5) makes semantic search much stronger (Recall@5 0.33 → 0.57), and
-  hybrid with E5 is the best method overall. Keyword search is still as good at rank 1, which is why fusing
-  both rankings pays off.
-- The trade-off is indexing time: the static model embeds 110k passages in under a minute on a laptop CPU;
-  E5-small took 45 minutes on an M1 GPU (MPS). Queries take under 100 ms either way.
-- The numbers are a lower bound: only the source initiative counts as relevant, even when another
-  party's bill on the same subject is also a good answer. 30 questions is a small sample, so differences
-  of one or two questions (0.03–0.07) are within noise.
+A hit means the source initiative is in the top *k*. Index: 7,244 texts, 109,548 passages.
+Brackets are 95% bootstrap intervals (2,000 resamples of the questions).
 
-Reproduce with `python evals/run_retrieval_eval.py --db data/parliament.db`.
+| Method (all 104 questions) | Recall@1 | Recall@5 | Recall@10 | MRR@10 |
+|---|---|---|---|---|
+| Title search (v0.1) | 0.20 [0.12–0.28] | 0.39 [0.30–0.48] | 0.45 [0.36–0.55] | 0.28 [0.20–0.36] |
+| Keyword, full text (BM25) | 0.36 [0.26–0.45] | 0.64 [0.55–0.74] | 0.75 [0.66–0.83] | 0.48 [0.40–0.56] |
+| Semantic, static model (potion) | 0.14 [0.09–0.21] | 0.38 [0.29–0.48] | 0.51 [0.40–0.61] | 0.24 [0.18–0.31] |
+| Hybrid, static model (potion) | 0.29 [0.20–0.38] | 0.64 [0.55–0.73] | 0.75 [0.66–0.84] | 0.43 [0.35–0.51] |
+| Semantic, transformer (E5-small) | 0.35 [0.26–0.44] | 0.66 [0.58–0.75] | 0.75 [0.66–0.83] | 0.48 [0.40–0.56] |
+| **Hybrid, transformer (E5-small)** | **0.40** [0.31–0.50] | **0.73** [0.64–0.82] | **0.85** [0.77–0.91] | **0.56** [0.48–0.63] |
+
+By question type (Recall@10):
+
+| Method | Paraphrase (75) | Fact (29) |
+|---|---|---|
+| Title search | 0.36 | 0.69 |
+| Keyword (BM25) | 0.65 | **1.00** |
+| Semantic (E5) | 0.72 | 0.83 |
+| Hybrid (E5) | **0.79** | **1.00** |
+
+- **Full text beats titles** on every metric: Recall@10 goes from 0.45 to 0.85.
+- **Hybrid with E5 is better than keyword search alone**, and the paired bootstrap says the gain is
+  not noise: Recall@10 +0.10 [+0.05, +0.15], MRR +0.07 [+0.01, +0.13]. The gain comes from paraphrase
+  questions (+0.13 Recall@10); on fact questions keyword search is already perfect at top 10, and hybrid keeps that.
+- **The embedding model matters.** With the fast static model, hybrid is no better than keyword search
+  (Recall@10 +0.00 [−0.07, +0.07]); with E5 it is. Static embeddings index in under a minute on a CPU,
+  E5-small took 45 minutes on an M1 GPU; queries take under 100 ms either way.
+- **Caveats.** The questions were written by the author of the system from each initiative's text, which may
+  favour keyword overlap. Only the source initiative counts as relevant, even when another party's bill on the
+  same subject is a good answer, so these are lower bounds. Title search does well on fact questions partly
+  because some of them name the subject of the title.
+
+Reproduce with `python evals/run_retrieval_eval.py --db data/parliament.db` (seconds; no re-indexing needed).
 
 ## Limitations
 
@@ -199,7 +216,7 @@ Reproduce with `python evals/run_retrieval_eval.py --db data/parliament.db`.
 
 ## Roadmap
 
-Next for retrieval: a cross-encoder reranker and a larger question set. After that, `party_position`,
+Next for retrieval: topic questions with several relevant initiatives (pooled relevance judgements, nDCG) and a cross-encoder reranker. After that, `party_position`,
 which estimates party positions from sentence-level ManifestoBERTa CMP categories.
 See [docs/ROADMAP.md](docs/ROADMAP.md).
 
